@@ -1,0 +1,2789 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JSA – Jeunesse Sportive Alger | الجمعية الرياضية الهاوية للشباب</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --red: #D21034;
+      --red-dark: #A30C27;
+      --green: #006233;
+      --green-light: #0B8A4B;
+      --gold: #F59E0B;
+      --dark: #0B132B;
+      --dark-2: #1C2541;
+      --slate: #475569;
+      --light: #F8FAFC;
+      --white: #FFFFFF;
+      --border: #E2E8F0;
+      --shadow-sm: 0 2px 8px rgba(11,19,43,0.06);
+      --shadow-md: 0 10px 25px -5px rgba(11,19,43,0.12);
+      --shadow-lg: 0 20px 40px -12px rgba(11,19,43,0.22);
+      --radius: 14px;
+      --transition: all 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    html[dir="rtl"] {
+      font-family: 'Cairo', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--light);
+      color: var(--dark);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    html[dir="rtl"] body {
+      font-family: 'Cairo', sans-serif;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    /* TOP OFFICIAL BAR */
+    .top-bar {
+      background: linear-gradient(90deg, #071026 0%, var(--dark-2) 50%, #071026 100%);
+      color: #CBD5E1;
+      font-size: 0.76rem;
+      padding: 7px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 2px solid var(--green);
+    }
+    .top-bar .official-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .top-bar .flags-strip {
+      display: inline-flex;
+      width: 18px;
+      height: 12px;
+      border-radius: 2px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.3);
+      flex-shrink: 0;
+    }
+    .flags-strip span {
+      flex: 1;
+    }
+    .flags-strip .g { background: var(--green); }
+    .flags-strip .w { background: #fff; }
+    .flags-strip .r { background: var(--red); }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .btn-top {
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.75rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: var(--transition);
+    }
+    .btn-top:hover {
+      background: var(--red);
+      border-color: var(--red);
+    }
+
+    /* HEADER / NAV */
+    header.main-header {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(12px);
+      box-shadow: var(--shadow-sm);
+      border-bottom: 3px solid var(--red);
+    }
+
+    .nav-container {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .brand-logo {
+      width: 54px;
+      height: 54px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 4px 8px rgba(210,16,52,0.22));
+    }
+
+    .brand-text .fr {
+      font-weight: 800;
+      font-size: 1.08rem;
+      color: var(--dark);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    .brand-text .ar {
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.82rem;
+      color: var(--green);
+      font-weight: 700;
+    }
+    .brand-text .sub {
+      font-size: 0.7rem;
+      color: var(--slate);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 600;
+    }
+
+    nav.desktop-nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    nav.desktop-nav a {
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--dark-2);
+      border-radius: 8px;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+    nav.desktop-nav a:hover, nav.desktop-nav a.active {
+      color: var(--red);
+      background: rgba(210,16,52,0.07);
+    }
+
+    .nav-cta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      border: none;
+      transition: var(--transition);
+      text-align: center;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--red), var(--red-dark));
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(210,16,52,0.28);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(210,16,52,0.36);
+    }
+    .btn-green {
+      background: linear-gradient(135deg, var(--green), var(--green-light));
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(0,98,51,0.25);
+    }
+    .btn-green:hover {
+      transform: translateY(-2px);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--red);
+      color: var(--red);
+    }
+    .btn-outline:hover {
+      background: var(--red);
+      color: #fff;
+    }
+    .btn-dark {
+      background: var(--dark);
+      color: #fff;
+    }
+    .btn-dark:hover {
+      background: var(--dark-2);
+    }
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 0.78rem;
+      border-radius: 8px;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.6rem;
+      color: var(--dark);
+      cursor: pointer;
+    }
+
+    /* HERO SECTION */
+    .hero {
+      position: relative;
+      min-height: 600px;
+      background: linear-gradient(110deg, rgba(11,19,43,0.92) 0%, rgba(11,19,43,0.76) 52%, rgba(0,98,51,0.68) 100%),
+                  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1400' height='750' viewBox='0 0 1400 750'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230b132b'/%3E%3Cstop offset='100%25' stop-color='%23006233'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1400' height='750' fill='url(%23bg)'/%3E%3Ccircle cx='1120' cy='220' r='280' fill='%23d21034' opacity='0.18'/%3E%3Ccircle cx='260' cy='620' r='260' fill='%2300a859' opacity='0.18'/%3E%3C/svg%3E") center/cover no-repeat;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      padding: 60px 24px;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255,255,255,0.08) 1px, transparent 1px);
+      background-size: 28px 28px;
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 40px;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .badge-red { background: var(--red); color: #fff; }
+    .badge-green { background: var(--green); color: #fff; }
+    .badge-gold { background: rgba(245,158,11,0.2); color: #FCD34D; border: 1px solid rgba(245,158,11,0.5); }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 800;
+      line-height: 1.12;
+      margin-bottom: 16px;
+      letter-spacing: -0.02em;
+    }
+    .hero h1 span.accent {
+      color: #FF4D6D;
+      background: linear-gradient(90deg, #FF4D6D, #FCD34D);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    html[dir="rtl"] .hero h1 span.accent {
+      background: linear-gradient(90deg, #FCD34D, #FF4D6D);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero .arabic-subtitle {
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.25rem;
+      color: #A7F3D0;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .hero p.lead {
+      font-size: 1rem;
+      color: #E2E8F0;
+      max-width: 640px;
+      margin-bottom: 26px;
+    }
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      border-top: 1px solid rgba(255,255,255,0.18);
+      padding-top: 22px;
+    }
+    .stat-box .num {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: #fff;
+    }
+    .stat-box .lbl {
+      font-size: 0.74rem;
+      color: #CBD5E1;
+      font-weight: 600;
+    }
+
+    /* HERO VISUAL CARD */
+    .hero-card {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.18);
+      backdrop-filter: blur(12px);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: var(--shadow-lg);
+    }
+    .hero-photo-frame {
+      border-radius: 14px;
+      overflow: hidden;
+      position: relative;
+      border: 2px solid rgba(255,255,255,0.2);
+      background: #101935;
+    }
+    .hero-photo-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 12px;
+      font-size: 0.78rem;
+      color: #E2E8F0;
+      gap: 8px;
+    }
+
+    /* SECTIONS */
+    section.site-section {
+      padding: 74px 24px;
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+    section.alt-bg {
+      background: #FFFFFF;
+      max-width: 100%;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    section.alt-bg > .inner {
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+    .section-header .kicker {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--red);
+      margin-bottom: 6px;
+      display: block;
+    }
+    .section-header h2 {
+      font-size: clamp(1.55rem, 2.6vw, 2.15rem);
+      font-weight: 800;
+      color: var(--dark);
+      letter-spacing: -0.02em;
+    }
+    .section-header p {
+      color: var(--slate);
+      font-size: 0.93rem;
+      max-width: 660px;
+      margin-top: 6px;
+    }
+
+    /* GRID CARDS */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 24px;
+    }
+    .card {
+      background: var(--white);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+    .card-body {
+      padding: 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .card-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--dark);
+      margin-bottom: 8px;
+    }
+    .card-text {
+      font-size: 0.88rem;
+      color: var(--slate);
+      flex: 1;
+    }
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      color: var(--slate);
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: rgba(0,98,51,0.1);
+      color: var(--green);
+    }
+    .tag-red {
+      background: rgba(210,16,52,0.1);
+      color: var(--red);
+    }
+    .tag-todo {
+      background: rgba(245,158,11,0.15);
+      color: #B45309;
+      border: 1px dashed #F59E0B;
+    }
+
+    /* INSTITUTIONAL BANNER */
+    .inst-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      margin-top: 24px;
+    }
+    .inst-item {
+      background: var(--light);
+      border-left: 4px solid var(--green);
+      padding: 18px;
+      border-radius: 10px;
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    html[dir="rtl"] .inst-item {
+      border-left: 1px solid var(--border);
+      border-right: 4px solid var(--green);
+    }
+    .inst-item h4 {
+      font-size: 0.95rem;
+      color: var(--dark);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .inst-item p {
+      font-size: 0.84rem;
+      color: var(--slate);
+    }
+
+    /* GALLERY */
+    .album-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    .filter-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--dark-2);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--dark);
+      color: #fff;
+      border-color: var(--dark);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 20px;
+    }
+    .gallery-card {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--dark);
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .gallery-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+    .gallery-thumb {
+      height: 230px;
+      width: 100%;
+      object-fit: cover;
+      transition: transform 0.45s ease;
+    }
+    .gallery-card:hover .gallery-thumb {
+      transform: scale(1.06);
+    }
+    .gallery-overlay {
+      position: absolute;
+      inset: auto 0 0 0;
+      background: linear-gradient(transparent, rgba(11,19,43,0.92));
+      color: #fff;
+      padding: 16px 14px 12px;
+    }
+    .gallery-overlay h4 {
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+    .gallery-overlay span {
+      font-size: 0.74rem;
+      color: #CBD5E1;
+    }
+
+    /* TABLES & LISTS */
+    .table-wrap {
+      background: #fff;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      overflow-x: auto;
+      box-shadow: var(--shadow-sm);
+    }
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+    table.data-table th {
+      background: var(--dark);
+      color: #fff;
+      text-align: left;
+      padding: 13px 16px;
+      font-weight: 700;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    html[dir="rtl"] table.data-table th {
+      text-align: right;
+    }
+    table.data-table td {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      color: var(--dark-2);
+    }
+    table.data-table tr:hover td {
+      background: #F1F5F9;
+    }
+
+    /* DOCUMENTS */
+    .doc-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: #fff;
+      padding: 16px 20px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 12px;
+    }
+    .doc-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: rgba(210,16,52,0.1);
+      color: var(--red);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    /* FORMS */
+    .form-card {
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 28px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .form-group label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--dark-2);
+    }
+    .form-control {
+      padding: 10px 13px;
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      font-size: 0.88rem;
+      background: #fff;
+      color: var(--dark);
+      transition: var(--transition);
+    }
+    .form-control:focus {
+      outline: none;
+      border-color: var(--red);
+      box-shadow: 0 0 0 3px rgba(210,16,52,0.12);
+    }
+
+    /* FOOTER */
+    footer.site-footer {
+      background: var(--dark);
+      color: #CBD5E1;
+      padding: 56px 24px 24px;
+      margin-top: 60px;
+      border-top: 4px solid var(--red);
+    }
+    .footer-grid {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 32px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .footer-col h4 {
+      color: #fff;
+      font-size: 0.96rem;
+      margin-bottom: 14px;
+      font-weight: 800;
+    }
+    .footer-col p, .footer-col li {
+      font-size: 0.84rem;
+      margin-bottom: 8px;
+      list-style: none;
+    }
+    .footer-col a:hover {
+      color: #FF4D6D;
+    }
+    .footer-bottom {
+      max-width: 1320px;
+      margin: 16px auto 0;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.78rem;
+      color: #94A3B8;
+    }
+
+    /* MODALS */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(11,19,43,0.78);
+      backdrop-filter: blur(5px);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+    .modal-box {
+      background: #fff;
+      border-radius: 16px;
+      max-width: 680px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+      padding: 26px;
+      position: relative;
+    }
+    .modal-box.wide {
+      max-width: 1150px;
+    }
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: #F1F5F9;
+      font-size: 1.2rem;
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--dark);
+    }
+    html[dir="rtl"] .modal-close {
+      right: auto;
+      left: 14px;
+    }
+
+    /* ADMIN DASHBOARD */
+    .admin-layout {
+      display: grid;
+      grid-template-columns: 250px 1fr;
+      min-height: 520px;
+      gap: 20px;
+    }
+    .admin-sidebar {
+      background: var(--dark);
+      color: #fff;
+      border-radius: 12px;
+      padding: 14px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .admin-sidebar button {
+      background: transparent;
+      border: none;
+      color: #CBD5E1;
+      text-align: left;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    html[dir="rtl"] .admin-sidebar button {
+      text-align: right;
+    }
+    .admin-sidebar button:hover, .admin-sidebar button.active {
+      background: var(--red);
+      color: #fff;
+    }
+    .admin-content {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      overflow-x: auto;
+    }
+    .admin-kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .kpi-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .kpi-card .val {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--red);
+    }
+    .kpi-card .lbl {
+      font-size: 0.76rem;
+      color: var(--slate);
+      font-weight: 600;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 1024px) {
+      .hero-inner {
+        grid-template-columns: 1fr;
+      }
+      nav.desktop-nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: #fff;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 14px 20px;
+        box-shadow: var(--shadow-md);
+        border-bottom: 3px solid var(--red);
+      }
+      nav.desktop-nav.open {
+        display: flex;
+      }
+      .mobile-menu-btn {
+        display: block;
+      }
+      .admin-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero-stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .top-bar .official-title span.hide-sm {
+        display: none;
+      }
+      section.site-section {
+        padding: 46px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BARRE OFFICIELLE -->
+  <div class="top-bar">
+    <div class="official-title">
+      <span class="flags-strip"><span class="g"></span><span class="w"></span><span class="r"></span></span>
+      <span id="topRépublique">République Algérienne Démocratique et Populaire</span>
+      <span class="hide-sm">•</span>
+      <span class="hide-sm" id="topMinistère">Ministère de la Jeunesse et des Sports – Wilaya d'Alger</span>
+    </div>
+    <div class="top-actions">
+      <button class="btn-top" onclick="toggleLanguage()" id="langBtn">🌐 العربية</button>
+      <button class="btn-top" onclick="openAdminModal()">🔐 Admin</button>
+    </div>
+  </div>
+
+  <!-- EN-TÊTE & NAVIGATION -->
+  <header class="main-header">
+    <div class="nav-container">
+      <div class="brand" onclick="window.scrollTo({top:0, behavior:'smooth'})">
+        <!-- LOGO JSA SVG -->
+        <svg class="brand-logo" viewBox="0 0 120 130" xmlns="http://www.w3.org/2000/svg">
+          <path d="M60 4 L112 22 V68 C112 98 88 118 60 126 C32 118 8 98 8 68 V22 Z" fill="#0B132B" stroke="#D21034" stroke-width="5"/>
+          <path d="M60 12 L104 27 V67 C104 92 84 109 60 116 C36 109 16 92 16 67 V27 Z" fill="none" stroke="#006233" stroke-width="3"/>
+          <text x="60" y="62" text-anchor="middle" fill="#FFFFFF" font-family="Montserrat, sans-serif" font-weight="900" font-size="34" letter-spacing="1">JSA</text>
+          <rect x="30" y="72" width="60" height="14" rx="4" fill="#D21034"/>
+          <text x="60" y="82" text-anchor="middle" fill="#FFFFFF" font-family="Montserrat, sans-serif" font-weight="800" font-size="9">13720 • ALGER</text>
+          <path d="M45 94 L60 102 L75 94" fill="none" stroke="#F59E0B" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <div class="brand-text">
+          <div class="fr">Jeunesse Sportive Alger</div>
+          <div class="ar">الجمعية الرياضية الهاوية للشباب – JSA</div>
+          <div class="sub">Sakhrat El Koubra • Aïn Benian • Alger</div>
+        </div>
+      </div>
+
+      <nav class="desktop-nav" id="mainNav">
+        <a href="#accueil" onclick="closeMobileNav()" data-i18n="nav_home">Accueil</a>
+        <a href="#presentation" onclick="closeMobileNav()" data-i18n="nav_about">Présentation</a>
+        <a href="#disciplines" onclick="closeMobileNav()" data-i18n="nav_disciplines">Disciplines & Équipes</a>
+        <a href="#actualites" onclick="closeMobileNav()" data-i18n="nav_news">Actualités</a>
+        <a href="#galerie" onclick="closeMobileNav()" data-i18n="nav_gallery">Galerie</a>
+        <a href="#athletes" onclick="closeMobileNav()" data-i18n="nav_athletes">Athlètes & Staff</a>
+        <a href="#evenements" onclick="closeMobileNav()" data-i18n="nav_events">Événements</a>
+        <a href="#documents" onclick="closeMobileNav()" data-i18n="nav_docs">Statuts & Documents</a>
+      </nav>
+
+      <div class="nav-cta">
+        <button class="btn btn-primary btn-sm" onclick="scrollToAdhesion()" data-i18n="nav_join">Devenir adhérent</button>
+        <button class="mobile-menu-btn" onclick="document.getElementById('mainNav').classList.toggle('open')">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="accueil">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-badges">
+          <span class="badge badge-red" data-i18n="hero_badge1">Club Sportif Amateur</span>
+          <span class="badge badge-green" data-i18n="hero_badge2">Décret Exécutif n° 15-74</span>
+          <span class="badge badge-gold" data-i18n="hero_badge3">N° d'affiliation / Cachet : JSA 13720</span>
+        </div>
+        <h1 id="heroTitle">JSA – <span class="accent">Jeunesse Sportive Alger</span></h1>
+        <div class="arabic-subtitle">الجمعية الرياضية الهاوية للشباب – دار الشباب الصخرة الكبرى، عين البنيان، الجزائر</div>
+        <p class="lead" id="heroLead">
+          Association sportive algérienne engagée dans la formation, l'encadrement et la promotion de la jeunesse à travers le football (masculin et féminin), le basketball et les activités multisports.
+        </p>
+        <div class="hero-buttons">
+          <button class="btn btn-primary" onclick="scrollToAdhesion()" data-i18n="hero_btn_join">📝 Formulaire d'adhésion</button>
+          <button class="btn btn-green" onclick="document.getElementById('disciplines').scrollIntoView({behavior:'smooth'})" data-i18n="hero_btn_teams">🏀 Découvrir nos sections</button>
+          <button class="btn btn-outline" style="border-color:#fff;color:#fff;" onclick="document.getElementById('galerie').scrollIntoView({behavior:'smooth'})" data-i18n="hero_btn_gallery">📸 Galerie officielle</button>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-box">
+            <div class="num">09</div>
+            <div class="lbl" data-i18n="stat_sections">Sections spécialisées prévues (Art. 13)</div>
+          </div>
+          <div class="stat-box">
+            <div class="num">04</div>
+            <div class="lbl" data-i18n="stat_mandate">Ans de mandat présidentiel (Art. 22)</div>
+          </div>
+          <div class="stat-box">
+            <div class="num">03+</div>
+            <div class="lbl" data-i18n="stat_disc">Disciplines phares actives</div>
+          </div>
+          <div class="stat-box">
+            <div class="num">13720</div>
+            <div class="lbl" data-i18n="stat_stamp">Identifiant officiel (Cachet JSA)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARTE PHOTO HERO (Photo 1 : 2026.03.23 18:51) -->
+      <div class="hero-card">
+        <div class="hero-photo-frame">
+          <svg viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;">
+            <defs>
+              <linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#CBD5E1"/>
+                <stop offset="100%" stop-color="#94A3B8"/>
+              </linearGradient>
+              <linearGradient id="ground1" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#2D6A4F"/>
+                <stop offset="100%" stop-color="#1B4332"/>
+              </linearGradient>
+            </defs>
+            <rect width="600" height="400" fill="url(#sky1)"/>
+            <!-- Bâtiment siège avec losanges -->
+            <rect x="0" y="20" width="600" height="190" fill="#E2E8F0"/>
+            <rect x="0" y="75" width="600" height="45" fill="#F8FAFC"/>
+            <polygon points="60,98 72,85 84,98 72,111" fill="#64748B"/>
+            <polygon points="150,98 162,85 174,98 162,111" fill="#64748B"/>
+            <polygon points="260,98 272,85 284,98 272,111" fill="#64748B"/>
+            <polygon points="390,98 402,85 414,98 402,111" fill="#64748B"/>
+            <polygon points="500,98 512,85 524,98 512,111" fill="#64748B"/>
+            <!-- Guirlande drapeaux -->
+            <path d="M350,160 Q450,180 600,165" fill="none" stroke="#334155" stroke-width="2"/>
+            <g>
+              <rect x="365" y="162" width="16" height="12" fill="#006233"/><rect x="365" y="162" width="8" height="12" fill="#fff"/>
+              <rect x="405" y="166" width="16" height="12" fill="#006233"/><rect x="405" y="166" width="8" height="12" fill="#fff"/>
+              <rect x="445" y="168" width="16" height="12" fill="#006233"/><rect x="445" y="168" width="8" height="12" fill="#fff"/>
+              <rect x="485" y="168" width="16" height="12" fill="#006233"/><rect x="485" y="168" width="8" height="12" fill="#fff"/>
+              <rect x="525" y="166" width="16" height="12" fill="#006233"/><rect x="525" y="166" width="8" height="12" fill="#fff"/>
+            </g>
+            <!-- Sol synthétique -->
+            <rect x="0" y="210" width="600" height="190" fill="url(#ground1)"/>
+            <!-- Groupe de jeunes en survêtements noirs/verts -->
+            <g transform="translate(80, 195)">
+              <!-- Rangée arrière -->
+              <circle cx="40" cy="35" r="12" fill="#FCD34D"/><rect x="26" y="47" width="28" height="42" rx="6" fill="#1E293B"/>
+              <circle cx="85" cy="30" r="12" fill="#FCD34D"/><rect x="71" y="42" width="28" height="45" rx="6" fill="#D21034"/>
+              <circle cx="130" cy="28" r="13" fill="#FCD34D"/><rect x="115" y="41" width="30" height="50" rx="6" fill="#0F172A"/>
+              <circle cx="180" cy="34" r="12" fill="#FCD34D"/><rect x="166" y="46" width="28" height="48" rx="6" fill="#0F172A"/>
+              <circle cx="230" cy="25" r="13" fill="#FCD34D"/><rect x="215" y="38" width="30" height="54" rx="6" fill="#0F172A"/>
+              <circle cx="280" cy="32" r="12" fill="#FCD34D"/><rect x="266" y="44" width="28" height="50" rx="6" fill="#0F172A"/>
+              <circle cx="330" cy="28" r="13" fill="#FCD34D"/><rect x="315" y="41" width="30" height="54" rx="6" fill="#0F172A"/>
+              <circle cx="380" cy="36" r="12" fill="#FCD34D"/><rect x="366" y="48" width="28" height="48" rx="6" fill="#0F172A"/>
+              <!-- Médailles & ballons -->
+              <circle cx="230" cy="75" r="7" fill="#F59E0B" stroke="#fff" stroke-width="2"/>
+              <circle cx="330" cy="82" r="7" fill="#F59E0B" stroke="#fff" stroke-width="2"/>
+              <circle cx="60" cy="75" r="14" fill="#D97706" stroke="#78350F" stroke-width="2"/>
+              <!-- Rangée avant à genoux -->
+              <circle cx="75" cy="128" r="13" fill="#FCD34D"/><rect x="60" y="141" width="30" height="38" rx="8" fill="#0F172A"/>
+              <circle cx="135" cy="126" r="13" fill="#FCD34D"/><rect x="120" y="139" width="30" height="40" rx="8" fill="#0F172A"/>
+              <circle cx="195" cy="128" r="13" fill="#FCD34D"/><rect x="180" y="141" width="30" height="38" rx="8" fill="#0F172A"/>
+              <circle cx="255" cy="125" r="13" fill="#FCD34D"/><rect x="240" y="138" width="30" height="40" rx="8" fill="#0F172A"/>
+              <circle cx="315" cy="127" r="13" fill="#FCD34D"/><rect x="300" y="140" width="30" height="38" rx="8" fill="#0F172A"/>
+              <circle cx="375" cy="126" r="13" fill="#FCD34D"/><rect x="360" y="139" width="30" height="40" rx="8" fill="#0F172A"/>
+            </g>
+            <!-- Horodatage exact de la photo -->
+            <text x="14" y="386" fill="#FFFFFF" font-family="Montserrat, sans-serif" font-size="14" font-weight="700" opacity="0.9">2026.03.23 18:51</text>
+          </svg>
+        </div>
+        <div class="hero-photo-caption">
+          <span>📸 <span data-i18n="hero_photo_cap">Séance officielle du 23/03/2026 – Jeunes sportifs et médaillés JSA</span></span>
+          <span class="badge badge-green">JSA 13720</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRÉSENTATION INSTITUTIONNELLE -->
+  <section class="site-section" id="presentation">
+    <div class="section-header">
+      <div>
+        <span class="kicker" data-i18n="about_kicker">Cadre Institutionnel & Légal</span>
+        <h2 data-i18n="about_title">Présentation de l'association J.S.A</h2>
+        <p data-i18n="about_desc">Structure conforme au statut type des clubs sportifs amateurs (Décret exécutif n° 15-74 du 16 février 2015) et au cachet officiel de l'association.</p>
+      </div>
+    </div>
+
+    <div class="inst-grid" id="institutionalGrid"></div>
+  </section>
+
+  <!-- DISCIPLINES & ÉQUIPES -->
+  <section class="site-section alt-bg" id="disciplines">
+    <div class="inner">
+      <div class="section-header">
+        <div>
+          <span class="kicker" data-i18n="disc_kicker">Article 39 & 40 des Statuts</span>
+          <h2 data-i18n="disc_title">Disciplines & Sections Sportives Spécialisées</h2>
+          <p data-i18n="disc_desc">Conformément à l'article 39, le club dispose de sections spécialisées encadrées par un bureau de section (Article 42).</p>
+        </div>
+        <button class="btn btn-outline btn-sm" onclick="openAdminModal('disciplines')" data-i18n="btn_manage">⚙️ Gérer</button>
+      </div>
+      <div class="cards-grid" id="disciplinesGrid"></div>
+    </div>
+  </section>
+
+  <!-- ACTUALITÉS -->
+  <section class="site-section" id="actualites">
+    <div class="section-header">
+      <div>
+        <span class="kicker" data-i18n="news_kicker">Vie du Club</span>
+        <h2 data-i18n="news_title">Actualités & Communiqués</h2>
+        <p data-i18n="news_desc">Retrouvez les événements vérifiés issus des archives photographiques et statutaires du club.</p>
+      </div>
+      <button class="btn btn-outline btn-sm" onclick="openAdminModal('news')" data-i18n="btn_manage_news">⚙️ Gérer les actualités</button>
+    </div>
+    <div class="cards-grid" id="newsGrid"></div>
+  </section>
+
+  <!-- GALERIE PHOTOGRAPHIQUE -->
+  <section class="site-section alt-bg" id="galerie">
+    <div class="inner">
+      <div class="section-header">
+        <div>
+          <span class="kicker" data-i18n="gal_kicker">Médiathèque Officielle</span>
+          <h2 data-i18n="gal_title">Galerie & Albums Photographiques</h2>
+          <p data-i18n="gal_desc">Photographies classées par albums (séances, tournois, football, basketball, manifestations DJSL).</p>
+        </div>
+        <button class="btn btn-outline btn-sm" onclick="openAdminModal('gallery')" data-i18n="btn_manage_gal">⚙️ Gérer la galerie</button>
+      </div>
+      <div class="album-filters" id="albumFilters"></div>
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </div>
+  </section>
+
+  <!-- ATHLÈTES, ENTRAÎNEURS & BUREAU -->
+  <section class="site-section" id="athletes">
+    <div class="section-header">
+      <div>
+        <span class="kicker" data-i18n="ath_kicker">Ressources Humaines & Organes</span>
+        <h2 data-i18n="ath_title">Athlètes, Encadrement Technique & Bureau</h2>
+        <p data-i18n="ath_desc">Les listes nominatives réelles restent à compléter par les responsables du club (Art. 13, 15, 42, 44) ou à importer via Excel.</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-green btn-sm" onclick="exportExcel('athletes')" data-i18n="btn_export_ath">📥 Export Excel Athlètes</button>
+        <button class="btn btn-outline btn-sm" onclick="openAdminModal('athletes')" data-i18n="btn_manage_ath">⚙️ Gérer</button>
+      </div>
+    </div>
+
+    <div style="margin-bottom:34px;">
+      <h3 style="margin-bottom:12px;font-size:1.1rem;color:var(--dark);" data-i18n="table_athletes">Registre des athlètes</h3>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th data-i18n="th_name">Nom & Prénom</th>
+              <th data-i18n="th_discipline">Discipline</th>
+              <th data-i18n="th_category">Catégorie</th>
+              <th data-i18n="th_gender">Genre</th>
+              <th data-i18n="th_status">Statut / Licence</th>
+            </tr>
+          </thead>
+          <tbody id="athletesTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px;">
+      <div>
+        <h3 style="margin-bottom:12px;font-size:1.1rem;color:var(--dark);" data-i18n="table_coaches">Encadrement technique & médical (Art. 13)</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th data-i18n="th_name">Nom & Prénom</th>
+                <th data-i18n="th_role">Fonction</th>
+                <th data-i18n="th_discipline">Section</th>
+              </tr>
+            </thead>
+            <tbody id="coachesTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div>
+        <h3 style="margin-bottom:12px;font-size:1.1rem;color:var(--dark);" data-i18n="table_board">Membres du Bureau Exécutif & AG</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th data-i18n="th_name">Nom & Prénom</th>
+                <th data-i18n="th_role">Fonction statutaire</th>
+                <th data-i18n="th_status">État</th>
+              </tr>
+            </thead>
+            <tbody id="boardTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ÉVÉNEMENTS & CALENDRIER -->
+  <section class="site-section alt-bg" id="evenements">
+    <div class="inner">
+      <div class="section-header">
+        <div>
+          <span class="kicker" data-i18n="evt_kicker">Agenda Sportif</span>
+          <h2 data-i18n="evt_title">Événements & Calendrier</h2>
+          <p data-i18n="evt_desc">Manifestations vérifiées et échéances institutionnelles du club.</p>
+        </div>
+        <button class="btn btn-outline btn-sm" onclick="openAdminModal('events')" data-i18n="btn_manage_evt">⚙️ Gérer le calendrier</button>
+      </div>
+      <div class="cards-grid" id="eventsGrid"></div>
+    </div>
+  </section>
+
+  <!-- DOCUMENTS OFFICIELS -->
+  <section class="site-section" id="documents">
+    <div class="section-header">
+      <div>
+        <span class="kicker" data-i18n="doc_kicker">Transparence & Statuts</span>
+        <h2 data-i18n="doc_title">Statuts & Documents Officiels</h2>
+        <p data-i18n="doc_desc">Extraits vérifiés du statut type (Décret exécutif n° 15-74) et documents administratifs du club.</p>
+      </div>
+      <button class="btn btn-outline btn-sm" onclick="openAdminModal('docs')" data-i18n="btn_manage_docs">⚙️ Gérer les documents</button>
+    </div>
+    <div id="docsList"></div>
+  </section>
+
+  <!-- ADHÉSION -->
+  <section class="site-section alt-bg" id="adhesion">
+    <div class="inner">
+      <div class="section-header">
+        <div>
+          <span class="kicker" data-i18n="join_kicker">Espace Adhérents & Parents</span>
+          <h2 data-i18n="join_title">Demande d'adhésion en ligne</h2>
+          <p data-i18n="join_desc">Conformément aux articles 12, 44 et 54 des statuts, remplissez ce formulaire. Les demandes arrivent directement dans le tableau de bord.</p>
+        </div>
+      </div>
+
+      <div class="form-card" style="max-width:820px;margin:0 auto;">
+        <form id="adhesionForm" onsubmit="submitAdhesion(event)">
+          <div class="form-grid">
+            <div class="form-group">
+              <label data-i18n="form_fullname">Nom et Prénom *</label>
+              <input type="text" class="form-control" id="adh_name" required placeholder="Ex: Benali Mohamed" />
+            </div>
+            <div class="form-group">
+              <label data-i18n="form_birth">Date de naissance *</label>
+              <input type="date" class="form-control" id="adh_birth" required />
+            </div>
+            <div class="form-group">
+              <label data-i18n="form_phone">Téléphone *</label>
+              <input type="tel" class="form-control" id="adh_phone" required placeholder="0550 00 00 00" />
+            </div>
+            <div class="form-group">
+              <label data-i18n="form_email">Adresse e-mail</label>
+              <input type="email" class="form-control" id="adh_email" placeholder="exemple@email.dz" />
+            </div>
+            <div class="form-group">
+              <label data-i18n="form_discipline">Discipline souhaitée *</label>
+              <select class="form-control" id="adh_discipline" required>
+                <option value="Football">Football</option>
+                <option value="Football Féminin">Football Féminin</option>
+                <option value="Basketball">Basketball</option>
+                <option value="Basketball Féminin">Basketball Féminin</option>
+                <option value="Autre discipline">Autre discipline</option>
+                <option value="Bénévolat / Bureau">Bénévolat / Bureau</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label data-i18n="form_category">Catégorie d'âge</label>
+              <select class="form-control" id="adh_category">
+                <option value="U13">U13</option>
+                <option value="U15">U15</option>
+                <option value="U17">U17</option>
+                <option value="U19">U19</option>
+                <option value="Seniors">Seniors</option>
+                <option value="Encadrement / Adulte">Encadrement / Adulte (≥18 ans)</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label data-i18n="form_notes">Informations complémentaires / Remarques</label>
+            <textarea class="form-control" id="adh_notes" rows="3" placeholder="..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" data-i18n="form_submit">Envoyer ma demande d'adhésion</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+          <svg width="40" height="44" viewBox="0 0 120 130"><path d="M60 4 L112 22 V68 C112 98 88 118 60 126 C32 118 8 98 8 68 V22 Z" fill="#0B132B" stroke="#D2103A" stroke-width="5"/><text x="60" y="72" text-anchor="middle" fill="#fff" font-weight="900" font-size="34">JSA</text></svg>
+          <div>
+            <h4 style="margin:0;">JSA – Jeunesse Sportive Alger</h4>
+            <span style="font-size:0.78rem;color:#A7F3D0;font-family:'Cairo',sans-serif;">الجمعية الرياضية الهاوية للشباب</span>
+          </div>
+        </div>
+        <p data-i18n="footer_desc">Club sportif amateur affilié, régi par le Décret exécutif n° 15-74 du 16 février 2015. Cachet officiel : JSA 13720.</p>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footer_siege">Siège Social (Cachet Officiel)</h4>
+        <p>📍 <span data-i18n="footer_address">Dar Echabab Es-Sakhra El-Koubra (Maison des Jeunes du Grand Rocher), Aïn Benian, Alger, Algérie</span></p>
+        <p>🏷️ <span data-i18n="footer_stamp">Identifiant cachet : نادي JSA 13720</span></p>
+        <p>📞 <span data-i18n="footer_phone">Téléphone : [À COMPLÉTER via l'admin]</span></p>
+        <p>✉️ <span data-i18n="footer_email">E-mail : [À COMPLÉTER via l'admin]</span></p>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footer_links">Accès rapides</h4>
+        <ul>
+          <li><a href="#presentation" data-i18n="nav_about">Présentation</a></li>
+          <li><a href="#disciplines" data-i18n="nav_disciplines">Disciplines & Équipes</a></li>
+          <li><a href="#documents" data-i18n="nav_docs">Statuts & Documents</a></li>
+          <li><a href="#adhesion" data-i18n="nav_join">Devenir adhérent</a></li>
+          <li><a href="javascript:openAdminModal()" style="color:#FCD34D;">🔐 Tableau de bord administrateur</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 JSA – Jeunesse Sportive Alger. <span data-i18n="footer_rights">Tous droits réservés.</span></span>
+      <span data-i18n="footer_legal">Statut type Décret 15-74 • Wilaya d'Alger • Ministère de la Jeunesse et des Sports</span>
+    </div>
+  </footer>
+
+  <!-- MODAL VISIONNEUSE PHOTO / DOCUMENT -->
+  <div class="modal-backdrop" id="viewerModal" onclick="if(event.target===this) closeModal('viewerModal')">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('viewerModal')">✕</button>
+      <div id="viewerContent"></div>
+    </div>
+  </div>
+
+  <!-- MODAL ADMINISTRATION COMPLET -->
+  <div class="modal-backdrop" id="adminModal" onclick="if(event.target===this) closeModal('adminModal')">
+    <div class="modal-box wide">
+      <button class="modal-close" onclick="closeModal('adminModal')">✕</button>
+      <div id="adminRoot"></div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. BASE DE DONNÉES INITIALE (CONTENU VÉRIFIÉ + [À COMPLÉTER])
+    // =========================================================================
+    const STORAGE_KEY = 'jsa_cms_db_v1';
+
+    const SVG_PHOTOS = {
+      photo1: `data:image/svg+xml;utf8,` + encodeURIComponent(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420">
+          <rect width="600" height="420" fill="#CBD5E1"/>
+          <rect x="0" y="25" width="600" height="180" fill="#E2E8F0"/>
+          <rect x="0" y="75" width="600" height="42" fill="#F8FAFC"/>
+          <polygon points="70,96 82,84 94,96 82,108" fill="#64748B"/>
+          <polygon points="170,96 182,84 194,96 182,108" fill="#64748B"/>
+          <polygon points="270,96 282,84 294,96 282,108" fill="#64748B"/>
+          <polygon points="420,96 432,84 444,96 432,108" fill="#64748B"/>
+          <rect x="0" y="205" width="600" height="215" fill="#2D6A4F"/>
+          <g transform="translate(65,190)">
+            <circle cx="50" cy="40" r="13" fill="#FCD34D"/><rect x="35" y="53" width="30" height="48" rx="6" fill="#0F172A"/>
+            <circle cx="100" cy="35" r="13" fill="#FCD34D"/><rect x="85" y="48" width="30" height="50" rx="6" fill="#D21034"/>
+            <circle cx="155" cy="42" r="13" fill="#FCD34D"/><rect x="140" y="55" width="30" height="48" rx="6" fill="#0F172A"/>
+            <circle cx="215" cy="36" r="13" fill="#FCD34D"/><rect x="200" y="49" width="30" height="52" rx="6" fill="#0F172A"/>
+            <circle cx="280" cy="40" r="13" fill="#FCD34D"/><rect x="265" y="53" width="30" height="50" rx="6" fill="#0F172A"/>
+            <circle cx="345" cy="38" r="13" fill="#FCD34D"/><rect x="330" y="51" width="30" height="50" rx="6" fill="#0F172A"/>
+            <circle cx="405" cy="44" r="13" fill="#FCD34D"/><rect x="390" y="57" width="30" height="48" rx="6" fill="#0F172A"/>
+            <circle cx="280" cy="85" r="7" fill="#F59E0B" stroke="#fff" stroke-width="2"/>
+            <circle cx="345" cy="90" r="7" fill="#F59E0B" stroke="#fff" stroke-width="2"/>
+            <circle cx="70" cy="85" r="14" fill="#D97706" stroke="#78350F" stroke-width="2"/>
+          </g>
+          <text x="16" y="402" fill="#fff" font-family="Montserrat,sans-serif" font-size="15" font-weight="800">2026.03.23 18:51</text>
+        </svg>`),
+      photo2: `data:image/svg+xml;utf8,` + encodeURIComponent(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420">
+          <rect width="600" height="420" fill="#1E293B"/>
+          <ellipse cx="300" cy="390" rx="320" ry="70" fill="#D97706"/>
+          <ellipse cx="300" cy="390" rx="220" ry="45" fill="none" stroke="#FDE68A" stroke-width="3"/>
+          <g transform="translate(90,190)">
+            <circle cx="40" cy="45" r="14" fill="#FCD34D"/><rect x="24" y="59" width="32" height="52" rx="6" fill="#FACC15"/>
+            <circle cx="95" cy="48" r="14" fill="#FCD34D"/><rect x="79" y="62" width="32" height="52" rx="6" fill="#FACC15"/>
+            <circle cx="150" cy="45" r="14" fill="#FCD34D"/><rect x="134" y="59" width="32" height="52" rx="6" fill="#FACC15"/>
+            <circle cx="210" cy="45" r="14" fill="#FCD34D"/><rect x="194" y="59" width="32" height="52" rx="6" fill="#FACC15"/>
+            <circle cx="265" cy="45" r="14" fill="#FCD34D"/><rect x="249" y="59" width="32" height="52" rx="6" fill="#F8FAFC"/>
+            <circle cx="320" cy="48" r="14" fill="#FCD34D"/><rect x="304" y="62" width="32" height="52" rx="6" fill="#F8FAFC"/>
+            <circle cx="375" cy="45" r="14" fill="#FCD34D"/><rect x="359" y="59" width="32" height="52" rx="6" fill="#F8FAFC"/>
+            <circle cx="290" cy="108" r="13" fill="#EA580C" stroke="#7C2D12" stroke-width="2"/>
+          </g>
+          <text x="18" y="34" fill="#F8FAFC" font-family="Montserrat,sans-serif" font-size="15" font-weight="700">Salle omnisports – Tournoi Basketball (Archive PDF Page 4)</text>
+        </svg>`),
+      photo3: `data:image/svg+xml;utf8,` + encodeURIComponent(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420">
+          <rect width="600" height="420" fill="#94A3B8"/>
+          <rect x="0" y="230" width="600" height="190" fill="#9A6B4F"/>
+          <polygon points="0,350 180,175 210,205 60,390" fill="#D21034"/>
+          <polygon points="0,350 180,175 190,185 20,365" fill="#006233"/>
+          <g transform="translate(220,150)">
+            <circle cx="40" cy="50" r="15" fill="#FCD34D"/><rect x="22" y="65" width="36" height="58" rx="7" fill="#1E293B"/>
+            <circle cx="95" cy="60" r="15" fill="#FCD34D"/><rect x="77" y="75" width="36" height="58" rx="7" fill="#EC4899"/>
+            <circle cx="150" cy="50" r="15" fill="#FCD34D"/><rect x="132" y="65" width="36" height="58" rx="7" fill="#EF4444"/>
+            <circle cx="205" cy="65" r="15" fill="#FCD34D"/><rect x="187" y="80" width="36" height="58" rx="7" fill="#0F172A"/>
+            <circle cx="120" cy="125" r="14" fill="#D97706"/>
+            <circle cx="185" cy="115" r="14" fill="#D97706"/>
+          </g>
+          <text x="18" y="36" fill="#0F172A" font-family="Montserrat,sans-serif" font-size="15" font-weight="700">Terrain extérieur – Jeunes filles & drapeaux (Archive PDF Page 5)</text>
+        </svg>`),
+      photo4: `data:image/svg+xml;utf8,` + encodeURIComponent(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420">
+          <rect width="600" height="420" fill="#22C55E"/>
+          <rect x="0" y="0" width="600" height="140" fill="#78716C"/>
+          <line x1="80" y1="0" x2="180" y2="420" stroke="#fff" stroke-width="6"/>
+          <g transform="translate(130,110)">
+            <circle cx="50" cy="50" r="15" fill="#FCD34D"/><rect x="32" y="65" width="36" height="60" rx="7" fill="#DC2626"/>
+            <circle cx="115" cy="58" r="15" fill="#FCD34D"/><rect x="97" y="73" width="36" height="60" rx="7" fill="#DC2626"/>
+            <circle cx="180" cy="52" r="15" fill="#FCD34D"/><rect x="162" y="67" width="36" height="60" rx="7" fill="#DC2626"/>
+            <circle cx="245" cy="62" r="15" fill="#FCD34D"/><rect x="227" y="77" width="36" height="60" rx="7" fill="#DC2626"/>
+            <circle cx="60" cy="118" r="15" fill="#FCD34D"/><rect x="42" y="133" width="36" height="60" rx="7" fill="#DC2626"/>
+            <circle cx="130" cy="112" r="15" fill="#FCD34D"/><rect x="112" y="127" width="36" height="60" rx="7" fill="#DC2626"/>
+            <circle cx="200" cy="120" r="15" fill="#FCD34D"/><rect x="182" y="135" width="36" height="60" rx="7" fill="#DC2626"/>
+            <circle cx="100" cy="185" r="16" fill="#fff" stroke="#111" stroke-width="3"/>
+          </g>
+          <text x="18" y="36" fill="#fff" font-family="Montserrat,sans-serif" font-size="15" font-weight="700">Gazon synthétique – Équipe Football Jeunes (Archive PDF Page 6)</text>
+        </svg>`),
+      photo5: `data:image/svg+xml;utf8,` + encodeURIComponent(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420">
+          <rect width="600" height="420" fill="#38BDF8"/>
+          <rect x="0" y="240" width="600" height="180" fill="#CBD5E1"/>
+          <circle cx="300" cy="130" r="55" fill="#78350F"/>
+          <circle cx="280" cy="115" r="14" fill="#fff"/><circle cx="320" cy="115" r="14" fill="#fff"/>
+          <circle cx="300" cy="140" r="16" fill="#FDE68A"/>
+          <g transform="translate(110,190)">
+            <circle cx="40" cy="45" r="14" fill="#FCD34D"/><rect x="24" y="59" width="32" height="54" rx="6" fill="#059669"/>
+            <circle cx="95" cy="40" r="14" fill="#FCD34D"/><rect x="79" y="54" width="32" height="54" rx="6" fill="#059669"/>
+            <circle cx="150" cy="48" r="14" fill="#FCD34D"/><rect x="134" y="62" width="32" height="54" rx="6" fill="#059669"/>
+            <circle cx="205" cy="42" r="14" fill="#FCD34D"/><rect x="189" y="56" width="32" height="54" rx="6" fill="#059669"/>
+            <circle cx="260" cy="46" r="14" fill="#FCD34D"/><rect x="244" y="60" width="32" height="54" rx="6" fill="#059669"/>
+            <circle cx="315" cy="42" r="14" fill="#FCD34D"/><rect x="299" y="56" width="32" height="54" rx="6" fill="#059669"/>
+          </g>
+          <text x="16" y="404" fill="#0F172A" font-family="Montserrat,sans-serif" font-size="15" font-weight="800">2026.06.01 15:02</text>
+        </svg>`)
+    };
+
+    const DEFAULT_DB = {
+      clubInfo: {
+        nameFr: "Jeunesse Sportive Alger (J.S.A)",
+        nameAr: "الجمعية الرياضية الهاوية للشباب – نادي JSA 13720",
+        siegeFr: "Dar Echabab Es-Sakhra El-Koubra (Maison des Jeunes du Grand Rocher), Aïn Benian, Alger",
+        siegeAr: "دار الشباب الصخرة الكبرى، عين البنيان، الجزائر",
+        phone: "[À COMPLÉTER]",
+        email: "[À COMPLÉTER]",
+        decree: "Décret exécutif n° 15-74 du 16 février 2015",
+        stampId: "JSA 13720",
+        logoUrl: ""
+      },
+      heroTexts: {
+        fr: {
+          title: "JSA – Jeunesse Sportive Alger",
+          subtitle: "الجمعية الرياضية الهاوية للشباب – دار الشباب الصخرة الكبرى، عين البنيان، الجزائر",
+          lead: "Association sportive algérienne engagée dans la formation, l'encadrement et la promotion de la jeunesse à travers le football (masculin et féminin), le basketball et les activités multisports."
+        },
+        ar: {
+          title: "الجمعية الرياضية الهاوية للشباب – JSA",
+          subtitle: "دار الشباب الصخرة الكبرى، عين البنيان، الجزائر – نادي JSA 13720",
+          lead: "جمعية رياضية هاوية جزائرية تعمل على تكوين وتأطير ومرافقة الشباب في كرة القدم (ذكور وإناث)، كرة السلة والأنشطة الرياضية المتعددة طبقاً للقانون الأساسي النموذجي."
+        }
+      },
+      users: [
+        { id: 1, username: "admin", password: "jsa2026", role: "Administrateur", name: "Administrateur Général JSA" },
+        { id: 2, username: "editeur", password: "jsa2026", role: "Éditeur", name: "Éditeur Contenu & Photos" },
+        { id: 3, username: "utilisateur", password: "jsa2026", role: "Utilisateur", name: "Agent Consultation / Adhésions" }
+      ],
+      disciplines: [
+        {
+          id: 1,
+          nameFr: "Football (Masculin)",
+          nameAr: "كرة القدم (ذكور)",
+          descFr: "Section historique prévue par l'article 39 des statuts. Encadrement des catégories jeunes et seniors sur gazon synthétique.",
+          descAr: "القسم التاريخي المنصوص عليه في المادة 39 من القانون الأساسي. تأطير الفئات الشبانية والأكابر.",
+          category: "Football",
+          teams: ["U13", "U15", "U17", "Seniors [À COMPLÉTER]"],
+          status: "Actif – Effectifs à compléter"
+        },
+        {
+          id: 2,
+          nameFr: "Football Féminin",
+          nameAr: "كرة القدم النسوية",
+          descFr: "Section dédiée à la promotion du football féminin conformément à l'article 39 des statuts.",
+          descAr: "قسم مخصص لتطوير كرة القدم النسوية طبقاً للمادة 39 من القانون الأساسي.",
+          category: "Football Féminin",
+          teams: ["U15 Filles", "U17 Filles", "Seniors Filles [À COMPLÉTER]"],
+          status: "Actif – Effectifs à compléter"
+        },
+        {
+          id: 3,
+          nameFr: "Basketball (Masculin & Féminin)",
+          nameAr: "كرة السلة (ذكور وإناث)",
+          descFr: "Section basket active en salle omnisports et sur terrains extérieurs, valorisée lors des tournois et médailles du 23/03/2026.",
+          descAr: "قسم كرة السلة النشط في القاعة المتعددة الرياضات والملاعب الخارجية، مبرز في الدوريات والميداليات.",
+          category: "Basketball",
+          teams: ["École de Basket", "U15", "U17 Filles", "Seniors"],
+          status: "Actif – Compétitions en salle"
+        },
+        {
+          id: 4,
+          nameFr: "Autres disciplines actives (Art. 39)",
+          nameAr: "اختصاصات أخرى نشطة (المادة 39)",
+          descFr: "Conformément à l'article 39 : « un club dispose d'une section pour chaque spécialité en cas d'activité ». Toute nouvelle section doit être créée par le bureau exécutif.",
+          descAr: "طبقاً للمادة 39: 'فرع لكل اختصاص في حالة نشاط'. يُستكمل حسب نشاطات النادي.",
+          category: "Multisports",
+          teams: ["À définir par le Bureau Exécutif"],
+          status: "Prévu / À compléter"
+        }
+      ],
+      albums: [
+        { id: 1, nameFr: "Séance du 23 Mars 2026", nameAr: "حصة 23 مارس 2026" },
+        { id: 2, nameFr: "Basketball en Salle", nameAr: "كرة السلة في القاعة" },
+        { id: 3, nameFr: "Football & Terrain Extérieur", nameAr: "كرة القدم والملعب الخارجي" },
+        { id: 4, nameFr: "Manifestation DJSL 01 Juin 2026", nameAr: "تظاهرة مديرية الشباب والرياضة 01 جوان 2026" }
+      ],
+      photos: [
+        {
+          id: 1,
+          albumId: 1,
+          titleFr: "Séance du 23/03/2026 – Jeunes sportifs et médaillés JSA",
+          titleAr: "حصة 23/03/2026 – رياضيون شباب ومتوجون بميداليات JSA",
+          date: "2026-03-23 18:51",
+          category: "Groupe",
+          url: SVG_PHOTOS.photo1
+        },
+        {
+          id: 2,
+          albumId: 2,
+          titleFr: "Tournoi de Basketball en salle – Équipes féminines et officiels",
+          titleAr: "دوري كرة السلة في القاعة – فرق نسوية ومسؤولون",
+          date: "Archive PDF Page 4",
+          category: "Basketball",
+          url: SVG_PHOTOS.photo2
+        },
+        {
+          id: 3,
+          albumId: 3,
+          titleFr: "Terrain extérieur – Jeunes basketteuses avec drapeaux algériens",
+          titleAr: "ملعب خارجي – شابات كرة السلة مع الراية الجزائرية",
+          date: "Archive PDF Page 5",
+          category: "Basketball",
+          url: SVG_PHOTOS.photo3
+        },
+        {
+          id: 4,
+          albumId: 3,
+          titleFr: "Gazon synthétique – Équipe de football jeunes (maillots rouge/gris)",
+          titleAr: "العشب الاصطناعي – فريق كرة القدم للشباب",
+          date: "Archive PDF Page 6",
+          category: "Football",
+          url: SVG_PHOTOS.photo4
+        },
+        {
+          id: 5,
+          albumId: 4,
+          titleFr: "Manifestation du 01/06/2026 – Direction de la Jeunesse et des Sports Wilaya d'Alger",
+          titleAr: "تظاهرة 01/06/2026 – مديرية الشباب والرياضة والترفيه لولاية الجزائر",
+          date: "2026-06-01 15:02",
+          category: "Événement",
+          url: SVG_PHOTOS.photo5
+        }
+      ],
+      news: [
+        {
+          id: 1,
+          date: "2026-06-01",
+          catFr: "Manifestation Officielle",
+          catAr: "تظاهرة رسمية",
+          titleFr: "Participation de la JSA à la manifestation sportive de la DJSL Wilaya d'Alger",
+          titleAr: "مشاركة JSA في التظاهرة الرياضية لمديرية الشباب والرياضة لولاية الجزائر",
+          excerptFr: "Les jeunes athlètes de la JSA ont pris part à la journée sportive et récréative organisée le 1er juin 2026 avec la Direction de la Jeunesse, des Sports et des Loisirs de la Wilaya d'Alger.",
+          excerptAr: "شارك رياضيو JSA الشباب في اليوم الرياضي والترفيهي المنظم بتاريخ 1 جوان 2026 مع مديرية الشباب والرياضة والترفيه لولاية الجزائر."
+        },
+        {
+          id: 2,
+          date: "2026-03-23",
+          catFr: "Vie des Sections",
+          catAr: "حياة الأقسام",
+          titleFr: "Séance du 23 mars 2026 : remise de médailles et rassemblement des jeunes",
+          titleAr: "حصة 23 مارس 2026: تسليم الميداليات وتجمع الشباب",
+          excerptFr: "Rassemblement des catégories jeunes football et basketball devant le siège à Sakhrat El Koubra (Aïn Benian), avec remise de médailles aux sportifs méritants.",
+          excerptAr: "تجمع الفئات الشبانية لكرة القدم وكرة السلة أمام مقر الجمعية بالصخرة الكبرى (عين البنيان) مع تسليم ميداليات للرياضيين المتميزين."
+        },
+        {
+          id: 3,
+          date: "2026-02-16",
+          catFr: "Institutionnel",
+          catAr: "مؤسساتي",
+          titleFr: "Conformité statutaire : Décret exécutif n° 15-74 du 16 février 2015",
+          titleAr: "المطابقة القانونية: المرسوم التنفيذي رقم 15-74 المؤرخ في 16 فيفري 2015",
+          excerptFr: "L'association applique le statut type des clubs sportifs amateurs et dispose d'une Assemblée Générale, d'un Président élu pour 4 ans et de sections spécialisées.",
+          excerptAr: "تطبق الجمعية القانون الأساسي النموذجي للنادي الرياضي الهاوي وتتوفر على جمعية عامة ورئيس منتخب لمدة 4 سنوات وفروع متخصصة."
+        }
+      ],
+      athletes: [
+        { id: 1, name: "[À COMPLÉTER – Athlète Football]", discipline: "Football", category: "U15", gender: "Masculin", status: "Licence à importer (Excel)" },
+        { id: 2, name: "[À COMPLÉTER – Athlète Football]", discipline: "Football", category: "U17", gender: "Masculin", status: "Licence à importer (Excel)" },
+        { id: 3, name: "[À COMPLÉTER – Athlète Football Féminin]", discipline: "Football Féminin", category: "U17", gender: "Féminin", status: "Licence à importer (Excel)" },
+        { id: 4, name: "[À COMPLÉTER – Athlète Basketball]", discipline: "Basketball", category: "U17", gender: "Féminin", status: "Médaille séance 23/03/2026 – Nom à compléter" }
+      ],
+      coaches: [
+        { id: 1, name: "[À COMPLÉTER]", role: "Président du Club (Art. 22)", discipline: "Direction Générale" },
+        { id: 2, name: "[À COMPLÉTER]", role: "Directeur Technique (Art. 15 & 42)", discipline: "Toutes sections" },
+        { id: 3, name: "[À COMPLÉTER]", role: "Médecin du Club (Art. 15 & 42)", discipline: "Suivi médical" },
+        { id: 4, name: "[À COMPLÉTER]", role: "Entraîneur Football / Football Féminin", discipline: "Football" },
+        { id: 5, name: "[À COMPLÉTER]", role: "Entraîneur Basketball", discipline: "Basketball" }
+      ],
+      board: [
+        { id: 1, name: "[À COMPLÉTER]", role: "Président du Club (élu pour 4 ans – Art. 22)", status: "Élection à publier" },
+        { id: 2, name: "[À COMPLÉTER]", role: "Vice-Président (Art. 23)", status: "À compléter" },
+        { id: 3, name: "[À COMPLÉTER]", role: "Secrétaire Général", status: "À compléter" },
+        { id: 4, name: "[À COMPLÉTER]", role: "Trésorier (Compte unique Loi 13-05 – Art. 55)", status: "À compléter" },
+        { id: 5, name: "[À COMPLÉTER]", role: "Responsable Section Football (Art. 42)", status: "À compléter" },
+        { id: 6, name: "[À COMPLÉTER]", role: "Responsable Section Football Féminin (Art. 42)", status: "À compléter" },
+        { id: 7, name: "[À COMPLÉTER]", role: "Responsable Section Basketball (Art. 42)", status: "À compléter" },
+        { id: 8, name: "[À COMPLÉTER]", role: "Président du Comité des Supporters (Art. 13 & 15)", status: "À compléter" }
+      ],
+      events: [
+        {
+          id: 1,
+          date: "2026-03-23",
+          titleFr: "Séance officielle & remise de médailles (18:51)",
+          titleAr: "حصة رسمية وتسليم الميداليات (18:51)",
+          location: "Siège Dar Echabab Es-Sakhra El-Koubra, Aïn Benian",
+          descFr: "Rassemblement des jeunes sportifs avec ballons de basket et médailles.",
+          descAr: "تجمع الرياضيين الشباب مع كرات السلة والميداليات."
+        },
+        {
+          id: 2,
+          date: "2026-06-01",
+          titleFr: "Journée sportive DJSL Wilaya d'Alger (15:02)",
+          titleAr: "اليوم الرياضي لمديرية الشباب والرياضة لولاية الجزائر (15:02)",
+          location: "Espace extérieur – Wilaya d'Alger",
+          descFr: "Participation des jeunes filles de la JSA en tenue verte officielle de la Direction de la Jeunesse et des Sports.",
+          descAr: "مشاركة فتيات JSA بالقميص الأخضر الرسمي لمديرية الشباب والرياضة."
+        },
+        {
+          id: 3,
+          date: "À planifier",
+          titleFr: "Assemblée Générale Ordinaire (Quorum 2/3 – Art. 20)",
+          titleAr: "الجمعية العامة العادية (نصاب الثلثين – المادة 20)",
+          location: "Dar Echabab Es-Sakhra El-Koubra",
+          descFr: "Convocation 8 jours à l'avance en cas de 2e convocation; vote secret sur les états financiers (Art. 21).",
+          descAr: "استدعاء بعد 8 أيام في حالة الدعوة الثانية؛ تصويت سري على الحصائل المالية (المادة 21)."
+        }
+      ],
+      documents: [
+        {
+          id: 1,
+          titleFr: "Statut type du club sportif amateur – Décret exécutif n° 15-74 du 16/02/2015",
+          titleAr: "القانون الأساسي النموذجي للنادي الرياضي الهاوي – المرسوم التنفيذي 15-74",
+          ref: "Pages 2-3 & 8-10 analysées",
+          summaryFr: "Cadre légal officiel : République Algérienne Démocratique et Populaire, Ministère de la Jeunesse et des Sports, Wilaya d'Alger.",
+          summaryAr: "الإطار القانوني الرسمي: الجمهورية الجزائرية الديمقراطية الشعبية، وزارة الشباب والرياضة، ولاية الجزائر."
+        },
+        {
+          id: 2,
+          titleFr: "Organisation & Fonctionnement (Art. 12 à 15)",
+          titleAr: "التنظيم والسير (المواد 12 إلى 15)",
+          ref: "Page 3 des statuts",
+          summaryFr: "AG (membres fondateurs, anciens présidents, max 10 membres d'honneur, bureau exécutif, bureaux de sections, comité supporters). Liste validée par l'administration locale chargée des sports.",
+          summaryAr: "الجمعية العامة (الأعضاء المؤسسون، الرؤساء القدماء، 10 أعضاء شرفيين كحد أقصى، المكتب التنفيذي، مكاتب الفروع، رئيس لجنة المناصرين)."
+        },
+        {
+          id: 3,
+          titleFr: "Sections spécialisées & Élections (Art. 39 à 44)",
+          titleAr: "الفروع الرياضية المتخصصة والانتخاب (المواد 39 إلى 44)",
+          ref: "Page 9 des statuts",
+          summaryFr: "Sections Football, Football féminin, Basketball (+ toute discipline active). Éligibilité : nationalité algérienne, membre AG, cotisations à jour, 18 ans min, droits civils, pas de condamnation grave.",
+          summaryAr: "فروع كرة القدم، كرة القدم النسوية، كرة السلة. شروط الترشح: الجنسية الجزائرية، عضو بالجمعية العامة، تسديد الاشتراكات، 18 سنة على الأقل، التمتع بالحقوق المدنية."
+        },
+        {
+          id: 4,
+          titleFr: "Dispositions financières & Compte unique (Art. 52 à 57)",
+          titleAr: "الأحكام المالية والحساب الوحيد (المواد 52 إلى 57)",
+          ref: "Page 8 des statuts",
+          summaryFr: "Budget approuvé en AG, ressources (cotisations, subventions, sponsoring, manifestations), compte unique conforme à la Loi 13-05 (Art. 183), contrôle administratif.",
+          summaryAr: "الميزانية المصادق عليها في الجمعية العامة، الموارد (الاشتراكات، الإعانات، الرعاية)، حساب وحيد طبقاً للقانون 13-05 (المادة 183)."
+        }
+      ],
+      adhesions: [],
+      texts: {}
+    };
+
+    // =========================================================================
+    // 2. GESTION DES DONNÉES (LOCALSTORAGE + BACKUP/RESTORE)
+    // =========================================================================
+    let DB = loadDB();
+    let currentLang = 'fr';
+    let currentAdminUser = null;
+    let currentAdminTab = 'overview';
+
+    function loadDB() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_DB));
+        const parsed = JSON.parse(raw);
+        return { ...JSON.parse(JSON.stringify(DEFAULT_DB)), ...parsed };
+      } catch (e) {
+        return JSON.parse(JSON.stringify(DEFAULT_DB));
+      }
+    }
+
+    function saveDB() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(DB));
+    }
+
+    // =========================================================================
+    // 3. TRADUCTIONS BILINGUES FR / AR
+    // =========================================================================
+    const I18N = {
+      fr: {
+        nav_home: "Accueil",
+        nav_about: "Présentation",
+        nav_disciplines: "Disciplines & Équipes",
+        nav_news: "Actualités",
+        nav_gallery: "Galerie",
+        nav_athletes: "Athlètes & Staff",
+        nav_events: "Événements",
+        nav_docs: "Statuts & Documents",
+        nav_join: "Devenir adhérent",
+        hero_badge1: "Club Sportif Amateur",
+        hero_badge2: "Décret Exécutif n° 15-74",
+        hero_badge3: "Cachet Officiel : JSA 13720",
+        hero_btn_join: "📝 Formulaire d'adhésion",
+        hero_btn_teams: "🏀 Découvrir nos sections",
+        hero_btn_gallery: "📸 Galerie officielle",
+        stat_sections: "Sections spécialisées prévues (Art. 13)",
+        stat_mandate: "Ans de mandat présidentiel (Art. 22)",
+        stat_disc: "Disciplines phares actives",
+        stat_stamp: "Identifiant officiel (Cachet JSA)",
+        hero_photo_cap: "Séance officielle du 23/03/2026 – Jeunes sportifs et médaillés JSA",
+        about_kicker: "Cadre Institutionnel & Légal",
+        about_title: "Présentation de l'association J.S.A",
+        about_desc: "Structure conforme au statut type des clubs sportifs amateurs (Décret exécutif n° 15-74 du 16 février 2015) et au cachet officiel de l'association.",
+        disc_kicker: "Article 39 & 40 des Statuts",
+        disc_title: "Disciplines & Sections Sportives Spécialisées",
+        disc_desc: "Conformément à l'article 39, le club dispose de sections spécialisées encadrées par un bureau de section (Article 42).",
+        btn_manage: "⚙️ Gérer",
+        news_kicker: "Vie du Club",
+        news_title: "Actualités & Communiqués",
+        news_desc: "Retrouvez les événements vérifiés issus des archives photographiques et statutaires du club.",
+        btn_manage_news: "⚙️ Gérer les actualités",
+        gal_kicker: "Médiathèque Officielle",
+        gal_title: "Galerie & Albums Photographiques",
+        gal_desc: "Photographies classées par albums (séances, tournois, football, basketball, manifestations DJSL).",
+        btn_manage_gal: "⚙️ Gérer la galerie",
+        ath_kicker: "Ressources Humaines & Organes",
+        ath_title: "Athlètes, Encadrement Technique & Bureau",
+        ath_desc: "Les listes nominatives réelles restent à compléter par les responsables du club (Art. 13, 15, 42, 44) ou à importer via Excel.",
+        btn_export_ath: "📥 Export Excel Athlètes",
+        btn_manage_ath: "⚙️ Gérer",
+        table_athletes: "Registre des athlètes",
+        table_coaches: "Encadrement technique & médical (Art. 13)",
+        table_board: "Membres du Bureau Exécutif & AG",
+        th_name: "Nom & Prénom",
+        th_discipline: "Discipline / Section",
+        th_category: "Catégorie",
+        th_gender: "Genre",
+        th_status: "Statut / État",
+        th_role: "Fonction",
+        evt_kicker: "Agenda Sportif",
+        evt_title: "Événements & Calendrier",
+        evt_desc: "Manifestations vérifiées et échéances institutionnelles du club.",
+        btn_manage_evt: "⚙️ Gérer le calendrier",
+        doc_kicker: "Transparence & Statuts",
+        doc_title: "Statuts & Documents Officiels",
+        doc_desc: "Extraits vérifiés du statut type (Décret exécutif n° 15-74) et documents administratifs du club.",
+        btn_manage_docs: "⚙️ Gérer les documents",
+        join_kicker: "Espace Adhérents & Parents",
+        join_title: "Demande d'adhésion en ligne",
+        join_desc: "Conformément aux articles 12, 44 et 54 des statuts, remplissez ce formulaire. Les demandes arrivent directement dans le tableau de bord.",
+        form_fullname: "Nom et Prénom *",
+        form_birth: "Date de naissance *",
+        form_phone: "Téléphone *",
+        form_email: "Adresse e-mail",
+        form_discipline: "Discipline souhaitée *",
+        form_category: "Catégorie d'âge",
+        form_notes: "Informations complémentaires / Remarques",
+        form_submit: "Envoyer ma demande d'adhésion",
+        footer_desc: "Club sportif amateur affilié, régi par le Décret exécutif n° 15-74 du 16 février 2015. Cachet officiel : JSA 13720.",
+        footer_siege: "Siège Social (Cachet Officiel)",
+        footer_address: "Dar Echabab Es-Sakhra El-Koubra (Maison des Jeunes du Grand Rocher), Aïn Benian, Alger, Algérie",
+        footer_stamp: "Identifiant cachet : نادي JSA 13720",
+        footer_phone: "Téléphone : [À COMPLÉTER via l'admin]",
+        footer_email: "E-mail : [À COMPLÉTER via l'admin]",
+        footer_links: "Accès rapides",
+        footer_rights: "Tous droits réservés.",
+        footer_legal: "Statut type Décret 15-74 • Wilaya d'Alger • Ministère de la Jeunesse et des Sports"
+      },
+      ar: {
+        nav_home: "الرئيسية",
+        nav_about: "التعريف بالجمعية",
+        nav_disciplines: "الاختصاصات والفرق",
+        nav_news: "الأخبار",
+        nav_gallery: "معرض الصور",
+        nav_athletes: "الرياضيون والإطارات",
+        nav_events: "الفعاليات والرزنامة",
+        nav_docs: "القانون الأساسي والوثائق",
+        nav_join: "طلب الانتساب",
+        hero_badge1: "نادي رياضي هاوٍ",
+        hero_badge2: "المرسوم التنفيذي 15-74",
+        hero_badge3: "الختم الرسمي: JSA 13720",
+        hero_btn_join: "📝 استمارة الانتساب",
+        hero_btn_teams: "🏀 اكتشف أقسامنا",
+        hero_btn_gallery: "📸 المعرض الرسمي",
+        stat_sections: "فروع رياضية متخصصة (المادة 13)",
+        stat_mandate: "سنوات عهدة الرئيس (المادة 22)",
+        stat_disc: "اختصاصات رئيسية نشطة",
+        stat_stamp: "المعرف الرسمي (ختم JSA)",
+        hero_photo_cap: "حصة رسمية 23/03/2026 – رياضيون شباب وميداليات JSA",
+        about_kicker: "الإطار المؤسساتي والقانوني",
+        about_title: "التعريف بالجمعية الرياضية الهاوية للشباب JSA",
+        about_desc: "هيكل مطابق للقانون الأساسي النموذجي للنادي الرياضي الهاوي (المرسوم التنفيذي 15-74 المؤرخ في 16 فيفري 2015).",
+        disc_kicker: "المادة 39 و40 من القانون الأساسي",
+        disc_title: "الفروع الرياضية المتخصصة",
+        disc_desc: "طبقاً للمادة 39، يتوفر النادي على فروع رياضية متخصصة يسير كل فرع مكتب (المادة 42).",
+        btn_manage: "⚙️ إدارة",
+        news_kicker: "حياة النادي",
+        news_title: "الأخبار والبيانات",
+        news_desc: "آخر مستجدات وأنشطة الجمعية الموثقة.",
+        btn_manage_news: "⚙️ إدارة الأخبار",
+        gal_kicker: "المكتبة الإعلامية الرسمية",
+        gal_title: "معرض الصور والألبومات",
+        gal_desc: "صور مصنفة حسب الألبومات (حصص، دوريات، كرة قدم، كرة سلة، تظاهرات).",
+        btn_manage_gal: "⚙️ إدارة المعرض",
+        ath_kicker: "الموارد البشرية والأجهزة",
+        ath_title: "الرياضيون، الطاقم الفني والمكتب",
+        ath_desc: "القوائم الاسمية الحقيقية تُستكمل من طرف مسؤولي النادي أو تُستورد عبر Excel.",
+        btn_export_ath: "📥 تصدير Excel للرياضيين",
+        btn_manage_ath: "⚙️ إدارة",
+        table_athletes: "سجل الرياضيين",
+        table_coaches: "الطاقم الفني والطبي (المادة 13)",
+        table_board: "أعضاء المكتب التنفيذي والجمعية العامة",
+        th_name: "الاسم واللقب",
+        th_discipline: "الاختصاص / الفرع",
+        th_category: "الفئة",
+        th_gender: "الجنس",
+        th_status: "الحالة / الرخصة",
+        th_role: "المهمة",
+        evt_kicker: "الرزنامة الرياضية",
+        evt_title: "الفعاليات والمواعيد",
+        evt_desc: "التظاهرات الموثقة والمواعيد القانونية للجمعية.",
+        btn_manage_evt: "⚙️ إدارة الرزنامة",
+        doc_kicker: "الشفافية والقانون الأساسي",
+        doc_title: "القانون الأساسي والوثائق الرسمية",
+        doc_desc: "مقتطفات موثقة من القانون الأساسي النموذجي (المرسوم 15-74) ووثائق النادي.",
+        btn_manage_docs: "⚙️ إدارة الوثائق",
+        join_kicker: "فضاء المنتسبين والأولياء",
+        join_title: "طلب الانتساب عبر الإنترنت",
+        join_desc: "طبقاً للمواد 12 و44 و54 من القانون الأساسي، املأ هذه الاستمارة. تصل الطلبات مباشرة إلى لوحة التحكم.",
+        form_fullname: "الاسم واللقب *",
+        form_birth: "تاريخ الميلاد *",
+        form_phone: "رقم الهاتف *",
+        form_email: "البريد الإلكتروني",
+        form_discipline: "الاختصاص المطلوب *",
+        form_category: "الفئة العمرية",
+        form_notes: "معلومات إضافية / ملاحظات",
+        form_submit: "إرسال طلب الانتساب",
+        footer_desc: "نادي رياضي هاوٍ يخضع للمرسوم التنفيذي رقم 15-74 المؤرخ في 16 فيفري 2015. الختم الرسمي: JSA 13720.",
+        footer_siege: "المقر الاجتماعي (الختم الرسمي)",
+        footer_address: "دار الشباب الصخرة الكبرى، عين البنيان، الجزائر",
+        footer_stamp: "معرف الختم: نادي JSA 13720",
+        footer_phone: "الهاتف: [يُستكمل عبر لوحة التحكم]",
+        footer_email: "البريد الإلكتروني: [يُستكمل عبر لوحة التحكم]",
+        footer_links: "روابط سريعة",
+        footer_rights: "جميع الحقوق محفوظة.",
+        footer_legal: "القانون الأساسي النموذجي 15-74 • ولاية الجزائر • وزارة الشباب والرياضة"
+      }
+    };
+
+    function t(key) {
+      return (I18N[currentLang] && I18N[currentLang][key]) || I18N.fr[key] || key;
+    }
+
+    // =========================================================================
+    // 4. CHANGEMENT DE LANGUE (FR / AR + RTL)
+    // =========================================================================
+    function toggleLanguage() {
+      currentLang = currentLang === 'fr' ? 'ar' : 'fr';
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+      document.getElementById('langBtn').textContent = currentLang === 'fr' ? '🌐 العربية' : '🌐 Français';
+      document.getElementById('topRépublique').textContent = currentLang === 'fr'
+        ? "République Algérienne Démocratique et Populaire"
+        : "الجمهورية الجزائرية الديمقراطية الشعبية";
+      document.getElementById('topMinistère').textContent = currentLang === 'fr'
+        ? "Ministère de la Jeunesse et des Sports – Wilaya d'Alger"
+        : "وزارة الشباب والرياضة – ولاية الجزائر";
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        el.textContent = t(key);
+      });
+      renderAll();
+    }
+
+    // =========================================================================
+    // 5. RENDU DES SECTIONS PUBLIQUES
+    // =========================================================================
+    function renderAll() {
+      const isAr = currentLang === 'ar';
+
+      // Hero texts
+      const hero = DB.heroTexts ? DB.heroTexts[currentLang] : null;
+      if (hero) {
+        document.getElementById('heroTitle').innerHTML = isAr
+          ? `<span class="accent">${hero.title}</span>`
+          : `JSA – <span class="accent">Jeunesse Sportive Alger</span>`;
+        document.querySelector('.arabic-subtitle').textContent = hero.subtitle;
+        document.getElementById('heroLead').textContent = hero.lead;
+      }
+
+      // Présentation institutionnelle (données vérifiées PDF)
+      const instItems = [
+        {
+          title: isAr ? "الهوية القانونية (المرسوم 15-74)" : "Cadre légal (Décret 15-74)",
+          text: isAr
+            ? "الجمهورية الجزائرية الديمقراطية الشعبية – وزارة الشباب والرياضة – مديرية الشباب والرياضة لولاية الجزائر. القانون الأساسي النموذجي المطبق على النادي الرياضي الهاوي (المرسوم التنفيذي رقم 15-74 المؤرخ في 16 فيفري 2015)."
+            : "République Algérienne Démocratique et Populaire – Ministère de la Jeunesse et des Sports – Wilaya d'Alger. Statut type applicable au club sportif amateur (Décret exécutif n° 15-74 du 16 février 2015)."
+        },
+        {
+          title: isAr ? "المقر والختم الرسمي (JSA 13720)" : "Siège & Cachet officiel (JSA 13720)",
+          text: isAr
+            ? "المقر: دار الشباب الصخرة الكبرى، عين البنيان، الجزائر. الختم الرسمي: نادي JSA 13720."
+            : "Siège : Dar Echabab Es-Sakhra El-Koubra (Maison des Jeunes du Grand Rocher), Aïn Benian, Alger. Cachet officiel : نادي JSA 13720."
+        },
+        {
+          title: isAr ? "الجمعية العامة (المواد 14 و15 و20 و21)" : "Assemblée Générale (Art. 14, 15, 20, 21)",
+          text: isAr
+            ? "تضم الأعضاء المؤسسين، الرؤساء القدماء، 10 أعضاء شرفيين كحد أقصى، المكتب التنفيذي، مكاتب الفروع، ورئيس لجنة المناصرين. النصاب القانوني ثلثا الأعضاء (2/3) مع استدعاء ثان خلال 8 أيام."
+            : "Comprend les fondateurs, anciens présidents, 10 membres d'honneur max, bureau exécutif, bureaux de sections et président du comité des supporters. Quorum : 2/3 des membres, 2e convocation sous 8 jours."
+        },
+        {
+          title: isAr ? "الرئيس والمكتب التنفيذي (المواد 13 و22 و23)" : "Président & Bureau Exécutif (Art. 13, 22, 23)",
+          text: isAr
+            ? "يُنتخب رئيس النادي من طرف الجمعية العامة لعهدة 4 سنوات قابلة للتجديد. يمثل النادي أمام العدالة ويأمر بصرف النفقات ويضمن التسيير الشفاف."
+            : "Le Président est élu par l'Assemblée Générale pour 4 ans renouvelables. Il représente le club, ordonne les dépenses et garantit une gestion transparente."
+        },
+        {
+          title: isAr ? "الفروع الرياضية المتخصصة (المواد 39 إلى 43)" : "Sections Sportives Spécialisées (Art. 39-43)",
+          text: isAr
+            ? "فرع كرة القدم، فرع كرة القدم النسوية، فرع كرة السلة، وفرع لكل اختصاص في حالة نشاط. يسير كل فرع مكتب يتكون من مسؤول منتخب وأمين و1 إلى 3 أعضاء."
+            : "Section Football, Football féminin, Basketball et une section par spécialité active. Chaque section est dirigée par un bureau (responsable élu, secrétaire, 1 à 3 membres)."
+        },
+        {
+          title: isAr ? "الأحكام المالية والمراقبة (المواد 52 إلى 57)" : "Dispositions financières (Art. 52-57)",
+          text: isAr
+            ? "تصادق الجمعية العامة على الميزانية. توضع الأرصدة في حساب وحيد طبقاً للمادة 183 من القانون 13-05، مع تقديم كل الوثائق عند الطلب."
+            : "Budget approuvé en AG. Compte unique conforme à l'Art. 183 de la Loi 13-05. Obligation de présentation des documents financiers et comptables."
+        }
+      ];
+      document.getElementById('institutionalGrid').innerHTML = instItems.map(i => `
+        <div class="inst-item">
+          <h4>📌 ${i.title}</h4>
+          <p>${i.text}</p>
+        </div>
+      `).join('');
+
+      // Disciplines
+      document.getElementById('disciplinesGrid').innerHTML = DB.disciplines.map(d => `
+        <div class="card">
+          <div class="card-body">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <span class="tag">${d.category}</span>
+              <span class="tag tag-todo">${d.status}</span>
+            </div>
+            <h3 class="card-title">${isAr ? d.nameAr : d.nameFr}</h3>
+            <p class="card-text">${isAr ? d.descAr : d.descFr}</p>
+            <div class="card-meta">
+              <span>👥 ${(d.teams || []).join(' • ')}</span>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      // Actualités
+      document.getElementById('newsGrid').innerHTML = DB.news.map(n => `
+        <article class="card">
+          <div class="card-body">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <span class="tag tag-red">${isAr ? n.catAr : n.catFr}</span>
+              <span style="font-size:0.75rem;color:var(--slate);font-weight:700;">📅 ${n.date}</span>
+            </div>
+            <h3 class="card-title">${isAr ? n.titleAr : n.titleFr}</h3>
+            <p class="card-text">${isAr ? n.excerptAr : n.excerptFr}</p>
+          </div>
+        </article>
+      `).join('');
+
+      // Galerie & Albums
+      const filters = [{ id: 'all', label: isAr ? "كل الألبومات" : "Tous les albums" }]
+        .concat(DB.albums.map(a => ({ id: a.id, label: isAr ? a.nameAr : a.nameFr })));
+      document.getElementById('albumFilters').innerHTML = filters.map(f => `
+        <button class="filter-btn ${window.activeAlbum === f.id || (window.activeAlbum === undefined && f.id === 'all') ? 'active' : ''}"
+          onclick="filterAlbum('${f.id}')">${f.label}</button>
+      `).join('');
+
+      const activeAlb = window.activeAlbum || 'all';
+      const photosFiltered = activeAlb === 'all'
+        ? DB.photos
+        : DB.photos.filter(p => String(p.albumId) === String(activeAlb));
+
+      document.getElementById('galleryGrid').innerHTML = photosFiltered.map(p => `
+        <div class="gallery-card" onclick="openPhotoViewer(${p.id})">
+          <img class="gallery-thumb" src="${p.url}" alt="${isAr ? p.titleAr : p.titleFr}" />
+          <div class="gallery-overlay">
+            <h4>${isAr ? p.titleAr : p.titleFr}</h4>
+            <span>📅 ${p.date} • ${p.category}</span>
+          </div>
+        </div>
+      `).join('');
+
+      // Athlètes
+      document.getElementById('athletesTableBody').innerHTML = DB.athletes.map(a => `
+        <tr>
+          <td><strong>${a.name}</strong></td>
+          <td><span class="tag">${a.discipline}</span></td>
+          <td>${a.category}</td>
+          <td>${a.gender}</td>
+          <td><span class="tag tag-todo">${a.status}</span></td>
+        </tr>
+      `).join('');
+
+      // Entraîneurs
+      document.getElementById('coachesTableBody').innerHTML = DB.coaches.map(c => `
+        <tr>
+          <td><strong>${c.name}</strong></td>
+          <td>${c.role}</td>
+          <td>${c.discipline}</td>
+        </tr>
+      `).join('');
+
+      // Bureau
+      document.getElementById('boardTableBody').innerHTML = DB.board.map(b => `
+        <tr>
+          <td><strong>${b.name}</strong></td>
+          <td>${b.role}</td>
+          <td><span class="tag tag-todo">${b.status}</span></td>
+        </tr>
+      `).join('');
+
+      // Événements
+      document.getElementById('eventsGrid').innerHTML = DB.events.map(e => `
+        <div class="card">
+          <div class="card-body">
+            <span class="tag tag-red" style="align-self:flex-start;margin-bottom:8px;">📅 ${e.date}</span>
+            <h3 class="card-title">${isAr ? e.titleAr : e.titleFr}</h3>
+            <p class="card-text">${isAr ? e.descAr : e.descFr}</p>
+            <div class="card-meta">
+              <span>📍 ${e.location}</span>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      // Documents officiels
+      document.getElementById('docsList').innerHTML = DB.documents.map(d => `
+        <div class="doc-card">
+          <div style="display:flex;align-items:center;gap:14px;">
+            <div class="doc-icon">PDF</div>
+            <div>
+              <strong style="display:block;color:var(--dark);">${isAr ? d.titleAr : d.titleFr}</strong>
+              <span style="font-size:0.8rem;color:var(--slate);">${d.ref} — ${isAr ? d.summaryAr : d.summaryFr}</span>
+            </div>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="openDocViewer(${d.id})">${isAr ? 'قراءة' : 'Consulter'}</button>
+        </div>
+      `).join('');
+    }
+
+    function filterAlbum(id) {
+      window.activeAlbum = id;
+      renderAll();
+    }
+
+    function openPhotoViewer(id) {
+      const p = DB.photos.find(x => x.id === id);
+      if (!p) return;
+      const isAr = currentLang === 'ar';
+      document.getElementById('viewerContent').innerHTML = `
+        <img src="${p.url}" style="width:100%;border-radius:12px;margin-bottom:14px;" />
+        <h3 style="margin-bottom:6px;">${isAr ? p.titleAr : p.titleFr}</h3>
+        <p style="color:var(--slate);font-size:0.86rem;">📅 ${p.date} • ${p.category}</p>
+      `;
+      document.getElementById('viewerModal').classList.add('open');
+    }
+
+    function openDocViewer(id) {
+      const d = DB.documents.find(x => x.id === id);
+      if (!d) return;
+      const isAr = currentLang === 'ar';
+      document.getElementById('viewerContent').innerHTML = `
+        <span class="badge badge-green" style="margin-bottom:10px;">${d.ref}</span>
+        <h3 style="margin-bottom:10px;">${isAr ? d.titleAr : d.titleFr}</h3>
+        <p style="font-size:0.92rem;color:var(--dark-2);line-height:1.7;">${isAr ? d.summaryAr : d.summaryFr}</p>
+        <div style="margin-top:16px;padding:12px;background:#F8FAFC;border-radius:8px;font-size:0.8rem;color:var(--slate);">
+          ${isAr ? 'ملاحظة: يمكن إرفاق ملف PDF الكامل (34 صفحة) عبر لوحة التحكم > الوثائق.' : 'Note : Le fichier PDF intégral (34 pages) peut être joint via Admin > Documents.'}
+        </div>
+      `;
+      document.getElementById('viewerModal').classList.add('open');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function scrollToAdhesion() {
+      document.getElementById('adhesion').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function closeMobileNav() {
+      document.getElementById('mainNav').classList.remove('open');
+    }
+
+    // =========================================================================
+    // 6. SOUMISSION ADHÉSION
+    // =========================================================================
+    function submitAdhesion(e) {
+      e.preventDefault();
+      const newAdh = {
+        id: Date.now(),
+        name: document.getElementById('adh_name').value.trim(),
+        birth: document.getElementById('adh_birth').value,
+        phone: document.getElementById('adh_phone').value.trim(),
+        email: document.getElementById('adh_email').value.trim(),
+        discipline: document.getElementById('adh_discipline').value,
+        category: document.getElementById('adh_category').value,
+        notes: document.getElementById('adh_notes').value.trim(),
+        date: new Date().toISOString().slice(0, 10),
+        status: "En attente"
+      };
+      DB.adhesions.unshift(newAdh);
+      saveDB();
+      document.getElementById('adhesionForm').reset();
+      alert(currentLang === 'ar'
+        ? "✅ تم إرسال طلب الانتساب بنجاح! سيتم دراسته من طرف إدارة النادي."
+        : "✅ Votre demande d'adhésion a bien été enregistrée ! Elle est transmise au bureau du club.");
+    }
+
+    // =========================================================================
+    // 7. TABLEAU DE BORD ADMINISTRATEUR SÉCURISÉ (CRUD + RBAC + EXCEL + BACKUP)
+    // =========================================================================
+    function openAdminModal(tab) {
+      if (tab) currentAdminTab = tab;
+      renderAdmin();
+      document.getElementById('adminModal').classList.add('open');
+    }
+
+    function renderAdmin() {
+      const root = document.getElementById('adminRoot');
+      if (!currentAdminUser) {
+        root.innerHTML = `
+          <div style="max-width:420px;margin:10px auto;padding:10px;">
+            <div style="text-align:center;margin-bottom:18px;">
+              <svg width="60" height="66" viewBox="0 0 120 130" style="margin:0 auto 8px;"><path d="M60 4 L112 22 V68 C112 98 88 118 60 126 C32 118 8 98 8 68 V22 Z" fill="#0B132B" stroke="#D21034" stroke-width="5"/><text x="60" y="72" text-anchor="middle" fill="#fff" font-weight="900" font-size="34">JSA</text></svg>
+              <h2 style="font-size:1.35rem;color:var(--dark);">Tableau de Bord – JSA</h2>
+              <p style="font-size:0.84rem;color:var(--slate);">Connexion sécurisée selon votre profil</p>
+            </div>
+            <form onsubmit="loginAdmin(event)">
+              <div class="form-group">
+                <label>Identifiant</label>
+                <input type="text" class="form-control" id="adm_user" required placeholder="admin / editeur / utilisateur" />
+              </div>
+              <div class="form-group">
+                <label>Mot de passe</label>
+                <input type="password" class="form-control" id="adm_pass" required placeholder="jsa2026" />
+              </div>
+              <button type="submit" class="btn btn-primary" style="width:100%;margin-top:8px;">Se connecter</button>
+            </form>
+            <div style="margin-top:16px;padding:12px;background:#F8FAFC;border:1px solid var(--border);border-radius:8px;font-size:0.78rem;color:var(--slate);">
+              <strong>Comptes de démonstration prêts :</strong><br>
+              • <code>admin</code> / <code>jsa2026</code> (Administrateur complet)<br>
+              • <code>editeur</code> / <code>jsa2026</code> (Éditeur actualités, photos, événements)<br>
+              • <code>utilisateur</code> / <code>jsa2026</code> (Consultation & adhésions)
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const role = currentAdminUser.role;
+      const canFull = role === 'Administrateur';
+      const canEdit = role === 'Administrateur' || role === 'Éditeur';
+
+      const menuItems = [
+        { id: 'overview', label: '📊 Vue d\'ensemble', allowed: true },
+        { id: 'news', label: '📰 Actualités', allowed: canEdit },
+        { id: 'gallery', label: '🖼️ Photos & Albums', allowed: canEdit },
+        { id: 'disciplines', label: '🏆 Disciplines & Équipes', allowed: canEdit },
+        { id: 'athletes', label: '🏃 Athlètes & Staff', allowed: canEdit },
+        { id: 'board', label: '🏛️ Bureau & Organes', allowed: canFull },
+        { id: 'adhesions', label: '📝 Demandes d\'adhésion', allowed: true },
+        { id: 'events', label: '📅 Événements', allowed: canEdit },
+        { id: 'docs', label: '📄 Documents', allowed: canEdit },
+        { id: 'texts', label: '✏️ Textes FR/AR & Club', allowed: canFull },
+        { id: 'users', label: '👥 Utilisateurs & Rôles', allowed: canFull },
+        { id: 'backup', label: '💾 Sauvegarde & Excel', allowed: canFull }
+      ];
+
+      root.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;border-bottom:1px solid var(--border);padding-bottom:10px;">
+          <div>
+            <strong style="font-size:1.1rem;">Administration JSA</strong>
+            <span class="tag" style="margin-left:8px;">${currentAdminUser.name} (${role})</span>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="logoutAdmin()">Déconnexion</button>
+        </div>
+        <div class="admin-layout">
+          <aside class="admin-sidebar">
+            ${menuItems.filter(m => m.allowed).map(m => `
+              <button class="${currentAdminTab === m.id ? 'active' : ''}" onclick="switchAdminTab('${m.id}')">${m.label}</button>
+            `).join('')}
+          </aside>
+          <main class="admin-content" id="adminTabContent"></main>
+        </div>
+      `;
+      renderAdminTab();
+    }
+
+    function loginAdmin(e) {
+      e.preventDefault();
+      const u = document.getElementById('adm_user').value.trim();
+      const p = document.getElementById('adm_pass').value.trim();
+      const found = DB.users.find(x => x.username === u && x.password === p);
+      if (!found) {
+        alert("Identifiants invalides.");
+        return;
+      }
+      currentAdminUser = found;
+      renderAdmin();
+    }
+
+    function logoutAdmin() {
+      currentAdminUser = null;
+      renderAdmin();
+    }
+
+    function switchAdminTab(tab) {
+      currentAdminTab = tab;
+      renderAdmin();
+    }
+
+    function renderAdminTab() {
+      const el = document.getElementById('adminTabContent');
+      const tab = currentAdminTab;
+
+      if (tab === 'overview') {
+        el.innerHTML = `
+          <h3 style="margin-bottom:14px;">Vue d'ensemble du site JSA</h3>
+          <div class="admin-kpis">
+            <div class="kpi-card"><div class="val">${DB.news.length}</div><div class="lbl">Actualités</div></div>
+            <div class="kpi-card"><div class="val">${DB.photos.length}</div><div class="lbl">Photographies</div></div>
+            <div class="kpi-card"><div class="val">${DB.albums.length}</div><div class="lbl">Albums</div></div>
+            <div class="kpi-card"><div class="val">${DB.athletes.length}</div><div class="lbl">Athlètes</div></div>
+            <div class="kpi-card"><div class="val">${DB.adhesions.length}</div><div class="lbl">Demandes d'adhésion</div></div>
+            <div class="kpi-card"><div class="val">${DB.documents.length}</div><div class="lbl">Documents</div></div>
+          </div>
+          <div style="background:#fff;padding:16px;border-radius:10px;border:1px solid var(--border);">
+            <h4 style="margin-bottom:8px;">📌 Rappel sur les données à compléter</h4>
+            <p style="font-size:0.85rem;color:var(--slate);">
+              Les statuts officiels (Décret 15-74, cachet JSA 13720, siège à Aïn Benian) et les 5 photographies du PDF sont intégrés.
+              Utilisez les onglets à gauche pour compléter les noms des dirigeants, entraîneurs, athlètes, ajouter vos photos haute résolution et gérer les adhésions.
+            </p>
+          </div>
+        `;
+      }
+
+      else if (tab === 'news') {
+        el.innerHTML = `
+          <h3 style="margin-bottom:12px;">Gestion des actualités</h3>
+          <form onsubmit="addNews(event)" style="background:#fff;padding:14px;border-radius:10px;border:1px solid var(--border);margin-bottom:16px;">
+            <div class="form-grid">
+              <div class="form-group"><label>Titre (FR)</label><input class="form-control" id="n_tfr" required></div>
+              <div class="form-group"><label>Titre (AR)</label><input class="form-control" id="n_tar" required></div>
+              <div class="form-group"><label>Date</label><input type="date" class="form-control" id="n_date" required></div>
+              <div class="form-group"><label>Catégorie</label><input class="form-control" id="n_cat" placeholder="Vie du club" required></div>
+            </div>
+            <div class="form-group"><label>Extrait (FR)</label><textarea class="form-control" id="n_efr" required></textarea></div>
+            <div class="form-group"><label>Extrait (AR)</label><textarea class="form-control" id="n_ear" required></textarea></div>
+            <button class="btn btn-primary btn-sm">+ Publier l'actualité</button>
+          </form>
+          ${DB.news.map(n => `
+            <div class="doc-card">
+              <div><strong>${n.titleFr}</strong><br><span style="font-size:0.78rem;color:var(--slate);">${n.date} • ${n.catFr}</span></div>
+              <button class="btn btn-outline btn-sm" onclick="deleteItem('news', ${n.id})">Supprimer</button>
+            </div>
+          `).join('')}
+        `;
+      }
+
+      else if (tab === 'gallery') {
+        el.innerHTML = `
+          <h3 style="margin-bottom:12px;">Gestion des photos & albums</h3>
+          <form onsubmit="addPhoto(event)" style="background:#fff;padding:14px;border-radius:10px;border:1px solid var(--border);margin-bottom:16px;">
+            <div class="form-grid">
+              <div class="form-group"><label>Titre FR</label><input class="form-control" id="p_tfr" required></div>
+              <div class="form-group"><label>Titre AR</label><input class="form-control" id="p_tar" required></div>
+              <div class="form-group">
+                <label>Album</label>
+                <select class="form-control" id="p_alb">${DB.albums.map(a => `<option value="${a.id}">${a.nameFr}</option>`).join('')}</select>
+              </div>
+              <div class="form-group"><label>Date / Réf</label><input class="form-control" id="p_date" value="${new Date().toISOString().slice(0,10)}" required></div>
+            </div>
+            <div class="form-group"><label>Image (URL ou sélectionner un fichier)</label><input class="form-control" id="p_url" placeholder="https://... ou laisser vide et choisir fichier"></div>
+            <div class="form-group"><input type="file" accept="image/*" onchange="readFileAsBase64(this, 'p_url')"></div>
+            <button class="btn btn-primary btn-sm">+ Ajouter la photographie</button>
+          </form>
+          <h4 style="margin-bottom:8px;">Albums existants</h4>
+          <form onsubmit="addAlbum(event)" style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;">
+            <input class="form-control" id="alb_fr" placeholder="Nom album FR" required>
+            <input class="form-control" id="alb_ar" placeholder="اسم الألبوم AR" required>
+            <button class="btn btn-green btn-sm">+ Créer album</button>
+          </form>
+          ${DB.photos.map(p => `
+            <div class="doc-card">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <img src="${p.url}" style="width:54px;height:40px;object-fit:cover;border-radius:6px;">
+                <div><strong>${p.titleFr}</strong><br><span style="font-size:0.75rem;color:var(--slate);">${p.date}</span></div>
+              </div>
+              <button class="btn btn-outline btn-sm" onclick="deleteItem('photos', ${p.id})">Supprimer</button>
+            </div>
+          `).join('')}
+        `;
+      }
+
+      else if (tab === 'disciplines') {
+        el.innerHTML = `
+          <h3 style="margin-bottom:12px;">Gestion des disciplines & sections</h3>
+          <form onsubmit="addDiscipline(event)" style="background:#fff;padding:14px;border-radius:10px;border:1px solid var(--border);margin-bottom:16px;">
+            <div class="form-grid">
+              <div class="form-group"><label>Nom FR</label><input class="form-control" id="d_fr" required></div>
+              <div class="form-group"><label>Nom AR</label><input class="form-control" id="d_ar" required></div>
+              <div class="form-group"><label>Catégorie</label><input class="form-control" id="d_cat" required></div>
+            </div>
+            <div class="form-group"><label>Description FR</label><textarea class="form-control" id="d_desc" required></textarea></div>
+            <button class="btn btn-primary btn-sm">+ Ajouter discipline</button>
+          </form>
+          ${DB.disciplines.map(d => `
+            <div class="doc-card">
+              <div><strong>${d.nameFr}</strong> (${d.category})</div>
+              <button class="btn btn-outline btn-sm" onclick="deleteItem('disciplines', ${d.id})">Supprimer</button>
+            </div>
+          `).join('')}
+        `;
+      }
+
+      else if (tab === 'athletes') {
+        el.innerHTML = `
+          <h3 style="margin-bottom:12px;">Gestion des athlètes, entraîneurs & membres</h3>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+            <button class="btn btn-green btn-sm" onclick="exportExcel('athletes')">📥 Export Excel Athlètes</button>
+            <label class="btn btn-outline btn-sm" style="cursor:pointer;">
+              📤 Import Excel/CSV Athlètes
+              <input type="file" accept=".csv,.txt" style="display:none;" onchange="importAthletesCSV(event)">
+            </label>
+          </div>
+          <form onsubmit="addAthlete(event)" style="background:#fff;padding:14px;border-radius:10px;border:1px solid var(--border);margin-bottom:16px;">
+            <div class="form-grid">
+              <div class="form-group"><label>Nom & Prénom</label><input class="form-control" id="a_name" required></div>
+              <div class="form-group"><label>Discipline</label><input class="form-control" id="a_disc" value="Football" required></div>
+              <div class="form-group"><label>Catégorie</label><input class="form-control" id="a_cat" value="U15" required></div>
+              <div class="form-group"><label>Genre</label><select class="form-control" id="a_gen"><option>Masculin</option><option>Féminin</option></select></div>
+            </div>
+            <button class="btn btn-primary btn-sm">+ Ajouter athlète</button>
+          </form>
+          ${DB.athletes.map(a => `
+            <div class="doc-card">
+              <div><strong>${a.name}</strong> – ${a.discipline} (${a.category}, ${a.gender})</div>
+              <button class="btn btn-outline btn-sm" onclick="deleteItem('athletes', ${a.id})">Supprimer</button>
+            </div>
+          `).join('')}
+        `;
+      }
+
+      else if (tab === 'board') {
+        el.innerHTML = `
+          <h3 style="margin-bottom:12px;">Bureau Exécutif, Staff & Organes (Art. 13, 22, 42)</h3>
+          <form onsubmit="addBoard(event)" style="background:#fff;padding:14px;border-radius:10px;border:1px solid var(--border);margin-bottom:16px;">
+            <div class="form-grid">
+              <div class="form-group"><label>Nom & Prénom</label><input class="form-control" id="b_name" required></div>
+              <div class="form-group"><label>Fonction statutaire</label><input class="form-control" id="b_role" required></div>
+            </div>
+            <button class="btn btn-primary btn-sm">+ Ajouter membre</button>
+          </form>
+          ${DB.board.map(b => `
+            <div class="doc-card">
+              <div><strong>${b.name}</strong> – ${b.role}</div>
+              <button class="btn btn-outline btn-sm" onclick="deleteItem('board', ${b.id})">Supprimer</button>
+            </div>
+          `).join('')}
+        `;
+      }
+
+      else if (tab === 'adhesions') {
+        el.innerHTML = `
+          <h3 style="margin-bottom:12px;">Demandes d'adhésion reçues (${DB.adhesions.length})</h3>
+          <button class="btn btn-green btn-sm" style="margin-bottom:12px;" onclick="exportExcel('adhesions')">📥 Exporter les adhésions (Excel/CSV)</button>
+          ${DB.adhesions.length === 0 ? '<p style="color:var(--slate);font-size:0.86rem;">Aucune demande pour le moment. Les formulaires soumis sur la page publique apparaissent ici.</p>' :
+            DB.adhesions.map(ad => `
+              <div class="doc-card">
+                <div>
+                  <strong>${ad.name}</strong> (${ad.discipline} – ${ad.category})<br>
+                  <span style="font-size:0.78rem;color:var(--slate);">📞 ${ad.phone} • ✉️ ${ad.email || '-'} • 📅 ${ad.date}</span>
+                </div>
+                <button class="btn btn-outline btn-sm" onclick="deleteItem('adhesions', ${ad.id})">Traité / Supprimer</button>
+              </div>
+            `).join('')}
+        `;
+      }
+
+      else if (tab === 'events') {
+        el.innerHTML = `
+          <h3 style="margin-bottom:12px;">Événements & Calendrier</h3>
+          <form onsubmit="addEvent(event)" style="background:#fff;padding:14px;border-radius:10px;border:1px solid var(--border);margin-bottom:16px;">
+            <div class="form-grid">
+              <div class="form-group"><label>Date</label><input class="form-control" id="e_date" required></div>
+              <div class="form-group"><label>Titre FR</label><input class="form-control" id="e_tfr" required></div>
+              <div class="form-group"><label>Titre AR</label><input class="form-control" id="e_tar" required></div>
+              <div class="form-group"><label>Lieu</label><input class="form-control" id="e_loc" value="Dar Echabab Es-Sakhra El-Koubra, Aïn Benian" required></div>
+            </div>
+            <div class="form-group"><label>Description FR</label><textarea class="form-control" id="e_desc" required></textarea></div>
+            <button class="btn btn-primary btn-sm">+ Ajouter événement</button>
+          </form>
+          ${DB.events.map(ev => `
+            <div class="doc-card">
+              <div><strong>${ev.titleFr}</strong> (${ev.date}) – ${ev.location}</div>
+              <button class="btn btn-outline btn-sm" onclick="deleteItem('events', ${ev.id})">Supprimer</button>
+            </div>
+          `).join('')}
+        `;
+      }
+
+      else if (tab === 'docs') {
+        el.innerHTML = `
+          <h3 style="margin-bottom:12px;">Documents officiels</h3>
+          <form onsubmit="addDoc(event)" style="background:#fff;padding:14px;border-radius:10px;border:1px solid var(--border);margin-bottom:16px;">
+            <div class="form-grid">
+              <div class="form-group"><label>Titre FR</label><input class="form-control" id="doc_tfr" required></div>
+              <div class="form-group"><label>Titre AR</label><input class="form-control" id="doc_tar" required></div>
+              <div class="form-group"><label>Référence / Page</label><input class="form-control" id="doc_ref" required></div>
+            </div>
+            <div class="form-group"><label>Résumé FR</label><textarea class="form-control" id="doc_sum" required></textarea></div>
+            <button class="btn btn-primary btn-sm">+ Ajouter document</button>
+          </form>
+          ${DB.documents.map(d => `
+            <div class="doc-card">
+              <div><strong>${d.titleFr}</strong> (${d.ref})</div>
+              <button class="btn btn-outline btn-sm" onclick="deleteItem('documents', ${d.id})">Supprimer</button>
+            </div>
+          `).join('')}
+        `;
+      }
+
+      else if (tab === 'texts') {
+        el.innerHTML = `
+          <h3 style="margin-bottom:12px;">Textes bilingues & Informations du Club</h3>
+          <form onsubmit="saveClubTexts(event)" style="background:#fff;padding:14px;border-radius:10px;border:1px solid var(--border);">
+            <div class="form-group"><label>Titre Hero FR</label><input class="form-control" id="ht_fr" value="${DB.heroTexts.fr.title}"></div>
+            <div class="form-group"><label>Sous-titre / Lead FR</label><textarea class="form-control" id="hl_fr">${DB.heroTexts.fr.lead}</textarea></div>
+            <div class="form-group"><label>Titre Hero AR</label><input class="form-control" id="ht_ar" dir="rtl" value="${DB.heroTexts.ar.title}"></div>
+            <div class="form-group"><label>Sous-titre / Lead AR</label><textarea class="form-control" id="hl_ar" dir="rtl">${DB.heroTexts.ar.lead}</textarea></div>
+            <div class="form-grid">
+              <div class="form-group"><label>Téléphone officiel</label><input class="form-control" id="c_phone" value="${DB.clubInfo.phone}"></div>
+              <div class="form-group"><label>E-mail officiel</label><input class="form-control" id="c_email" value="${DB.clubInfo.email}"></div>
+            </div>
+            <button class="btn btn-primary btn-sm">💾 Enregistrer les modifications</button>
+          </form>
+        `;
+      }
+
+      else if (tab === 'users') {
+        el.innerHTML = `
+          <h3 style="margin-bottom:12px;">Gestion des utilisateurs & autorisations</h3>
+          <form onsubmit="addUser(event)" style="background:#fff;padding:14px;border-radius:10px;border:1px solid var(--border);margin-bottom:16px;">
+            <div class="form-grid">
+              <div class="form-group"><label>Nom complet</label><input class="form-control" id="u_name" required></div>
+              <div class="form-group"><label>Identifiant</label><input class="form-control" id="u_user" required></div>
+              <div class="form-group"><label>Mot de passe</label><input class="form-control" id="u_pass" required></div>
+              <div class="form-group">
+                <label>Rôle</label>
+                <select class="form-control" id="u_role">
+                  <option>Administrateur</option>
+                  <option>Éditeur</option>
+                  <option>Utilisateur</option>
+                </select>
+              </div>
+            </div>
+            <button class="btn btn-primary btn-sm">+ Créer utilisateur</button>
+          </form>
+          ${DB.users.map(u => `
+            <div class="doc-card">
+              <div><strong>${u.name}</strong> — <code>${u.username}</code> <span class="tag">${u.role}</span></div>
+              <button class="btn btn-outline btn-sm" onclick="deleteUser(${u.id})">Supprimer</button>
+            </div>
+          `).join('')}
+        `;
+      }
+
+      else if (tab === 'backup') {
+        el.innerHTML = `
+          <h3 style="margin-bottom:12px;">Sauvegarde, Restauration & Import/Export</h3>
+          <div style="background:#fff;padding:18px;border-radius:10px;border:1px solid var(--border);display:flex;flex-direction:column;gap:14px;">
+            <div>
+              <h4>Sauvegarde complète (JSON)</h4>
+              <p style="font-size:0.82rem;color:var(--slate);margin-bottom:8px;">Téléchargez toute la base de données du site (textes, photos, athlètes, adhésions...).</p>
+              <button class="btn btn-primary btn-sm" onclick="exportBackupJSON()">💾 Télécharger la sauvegarde JSON</button>
+            </div>
+            <hr>
+            <div>
+              <h4>Restauration de sauvegarde</h4>
+              <p style="font-size:0.82rem;color:var(--slate);margin-bottom:8px;">Importez un fichier JSON préalablement sauvegardé.</p>
+              <input type="file" accept=".json" onchange="importBackupJSON(event)">
+            </div>
+            <hr>
+            <div>
+              <h4>Exports Excel / CSV</h4>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+                <button class="btn btn-green btn-sm" onclick="exportExcel('athletes')">📥 Athlètes (CSV/Excel)</button>
+                <button class="btn btn-green btn-sm" onclick="exportExcel('board')">📥 Bureau & Membres (CSV/Excel)</button>
+                <button class="btn btn-green btn-sm" onclick="exportExcel('adhesions')">📥 Adhérents (CSV/Excel)</button>
+              </div>
+            </div>
+            <hr>
+            <div>
+              <h4 style="color:var(--red);">Réinitialisation</h4>
+              <button class="btn btn-outline btn-sm" onclick="if(confirm('Réinitialiser toutes les données ?')) { localStorage.removeItem(STORAGE_KEY); DB=loadDB(); renderAdmin(); renderAll(); }">🔄 Réinitialiser aux données d'usine</button>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // 8. OPÉRATIONS CRUD ADMIN
+    // =========================================================================
+    function addNews(e) {
+      e.preventDefault();
+      DB.news.unshift({
+        id: Date.now(),
+        titleFr: document.getElementById('n_tfr').value,
+        titleAr: document.getElementById('n_tar').value,
+        date: document.getElementById('n_date').value,
+        catFr: document.getElementById('n_cat').value,
+        catAr: document.getElementById('n_cat').value,
+        excerptFr: document.getElementById('n_efr').value,
+        excerptAr: document.getElementById('n_ear').value
+      });
+      saveDB(); renderAdmin(); renderAll();
+    }
+
+    function addPhoto(e) {
+      e.preventDefault();
+      const urlInput = document.getElementById('p_url').value.trim();
+      DB.photos.unshift({
+        id: Date.now(),
+        albumId: Number(document.getElementById('p_alb').value),
+        titleFr: document.getElementById('p_tfr').value,
+        titleAr: document.getElementById('p_tar').value,
+        date: document.getElementById('p_date').value,
+        category: "Photo",
+        url: urlInput || SVG_PHOTOS.photo1
+      });
+      saveDB(); renderAdmin(); renderAll();
+    }
+
+    function addAlbum(e) {
+      e.preventDefault();
+      DB.albums.push({
+        id: Date.now(),
+        nameFr: document.getElementById('alb_fr').value,
+        nameAr: document.getElementById('alb_ar').value
+      });
+      saveDB(); renderAdmin(); renderAll();
+    }
+
+    function addDiscipline(e) {
+      e.preventDefault();
+      DB.disciplines.push({
+        id: Date.now(),
+        nameFr: document.getElementById('d_fr').value,
+        nameAr: document.getElementById('d_ar').value,
+        category: document.getElementById('d_cat').value,
+        descFr: document.getElementById('d_desc').value,
+        descAr: document.getElementById('d_desc').value,
+        teams: ["À compléter"],
+        status: "Actif"
+      });
+      saveDB(); renderAdmin(); renderAll();
+    }
+
+    function addAthlete(e) {
+      e.preventDefault();
+      DB.athletes.push({
+        id: Date.now(),
+        name: document.getElementById('a_name').value,
+        discipline: document.getElementById('a_disc').value,
+        category: document.getElementById('a_cat').value,
+        gender: document.getElementById('a_gen').value,
+        status: "Licence active"
+      });
+      saveDB(); renderAdmin(); renderAll();
+    }
+
+    function addBoard(e) {
+      e.preventDefault();
+      DB.board.push({
+        id: Date.now(),
+        name: document.getElementById('b_name').value,
+        role: document.getElementById('b_role').value,
+        status: "Validé"
+      });
+      saveDB(); renderAdmin(); renderAll();
+    }
+
+    function addEvent(e) {
+      e.preventDefault();
+      DB.events.push({
+        id: Date.now(),
+        date: document.getElementById('e_date').value,
+        titleFr: document.getElementById('e_tfr').value,
+        titleAr: document.getElementById('e_tar').value,
+        location: document.getElementById('e_loc').value,
+        descFr: document.getElementById('e_desc').value,
+        descAr: document.getElementById('e_desc').value
+      });
+      saveDB(); renderAdmin(); renderAll();
+    }
+
+    function addDoc(e) {
+      e.preventDefault();
+      DB.documents.push({
+        id: Date.now(),
+        titleFr: document.getElementById('doc_tfr').value,
+        titleAr: document.getElementById('doc_tar').value,
+        ref: document.getElementById('doc_ref').value,
+        summaryFr: document.getElementById('doc_sum').value,
+        summaryAr: document.getElementById('doc_sum').value
+      });
+      saveDB(); renderAdmin(); renderAll();
+    }
+
+    function saveClubTexts(e) {
+      e.preventDefault();
+      DB.heroTexts.fr.title = document.getElementById('ht_fr').value;
+      DB.heroTexts.fr.lead = document.getElementById('hl_fr').value;
+      DB.heroTexts.ar.title = document.getElementById('ht_ar').value;
+      DB.heroTexts.ar.lead = document.getElementById('hl_ar').value;
+      DB.clubInfo.phone = document.getElementById('c_phone').value;
+      DB.clubInfo.email = document.getElementById('c_email').value;
+      saveDB(); renderAll();
+      alert("✅ Textes et informations enregistrés.");
+    }
+
+    function addUser(e) {
+      e.preventDefault();
+      DB.users.push({
+        id: Date.now(),
+        name: document.getElementById('u_name').value,
+        username: document.getElementById('u_user').value,
+        password: document.getElementById('u_pass').value,
+        role: document.getElementById('u_role').value
+      });
+      saveDB(); renderAdmin();
+    }
+
+    function deleteUser(id) {
+      if (DB.users.length <= 1) return alert("Impossible de supprimer le dernier utilisateur.");
+      DB.users = DB.users.filter(u => u.id !== id);
+      saveDB(); renderAdmin();
+    }
+
+    function deleteItem(collection, id) {
+      DB[collection] = DB[collection].filter(x => x.id !== id);
+      saveDB(); renderAdmin(); renderAll();
+    }
+
+    function readFileAsBase64(input, targetId) {
+      const file = input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        document.getElementById(targetId).value = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // =========================================================================
+    // 9. BACKUP / RESTORE JSON & EXPORT/IMPORT EXCEL (CSV UTF-8 BOM)
+    // =========================================================================
+    function exportBackupJSON() {
+      const blob = new Blob([JSON.stringify(DB, null, 2)], { type: "application/json" });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `sauvegarde_jsa_${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+    }
+
+    function importBackupJSON(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          DB = parsed;
+          saveDB(); renderAdmin(); renderAll();
+          alert("✅ Sauvegarde restaurée avec succès.");
+        } catch (err) {
+          alert("❌ Fichier JSON invalide.");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function exportExcel(type) {
+      let rows = [];
+      let filename = `jsa_${type}.csv`;
+
+      if (type === 'athletes') {
+        rows.push(["ID", "Nom et Prenom", "Discipline", "Categorie", "Genre", "Statut"]);
+        DB.athletes.forEach(a => rows.push([a.id, a.name, a.discipline, a.category, a.gender, a.status]));
+      } else if (type === 'board') {
+        rows.push(["ID", "Nom et Prenom", "Fonction", "Etat"]);
+        DB.board.forEach(b => rows.push([b.id, b.name, b.role, b.status]));
+      } else if (type === 'adhesions') {
+        rows.push(["ID", "Nom", "Naissance", "Telephone", "Email", "Discipline", "Categorie", "Date", "Statut"]);
+        DB.adhesions.forEach(a => rows.push([a.id, a.name, a.birth, a.phone, a.email, a.discipline, a.category, a.date, a.status]));
+      }
+
+      const csvContent = "\uFEFF" + rows.map(r => r.map(c => `"${String(c || '').replace(/"/g, '""')}"`).join(";")).join("\n");
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      a.click();
+    }
+
+    function importAthletesCSV(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        const text = ev.target.result;
+        const lines = text.split(/\r?\n/).filter(l => l.trim());
+        let imported = 0;
+        lines.forEach((line, idx) => {
+          if (idx === 0 && line.toLowerCase().includes('nom')) return; // skip header
+          const cols = line.split(/[;,]/).map(c => c.replace(/^"|"$/g, '').trim());
+          if (cols.length >= 2 && cols[0]) {
+            DB.athletes.push({
+              id: Date.now() + idx,
+              name: cols[0],
+              discipline: cols[1] || "Football",
+              category: cols[2] || "U15",
+              gender: cols[3] || "Masculin",
+              status: cols[4] || "Importé"
+            });
+            imported++;
+          }
+        });
+        saveDB(); renderAdmin(); renderAll();
+        alert(`✅ ${imported} athlète(s) importé(s) depuis Excel/CSV.`);
+      };
+      reader.readAsText(file);
+    }
+
+    // Initialisation
+    window.addEventListener('DOMContentLoaded', () => {
+      renderAll();
+    });
+  </script>
+</body>
+</html>
